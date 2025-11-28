@@ -1,6 +1,6 @@
 # Welcome to the Multi Label Chest X-Ray Disease Classification and Explainability wiki page
 
-##Team Members
+## Team Members
 
 | Name                 | Student Number |
 |----------------------|----------------|
@@ -11,4 +11,8 @@
 | Sezin Köroğlu        | 202211046      |
 | İbrahim Taşpınar     | 202111072      |
 
+## Advisor
+
+---
+#Contents
 
