@@ -1,5 +1,7 @@
 # Welcome to the Multi Label Chest X-Ray Disease Classification and Explainability wiki page
 
+Chest X-ray imaging is an indispensable diagnostic tool for detecting thoracic diseases. The inspection of X-ray images by radiologists is quite time consuming due to the large quantity and subjectivity of images. The automation of this task via the use of deep learning would decrease the workload of radiologists significantly while improving the overall efficiency of their diagnosis. This project aims to develop a deep learning model capable of performing multi-label classification of chest X-ray images. The goal is to identify multiple thoracic diseases with high accuracy within a single image while providing explainability via heatmaps to support clinical decision-making process.
+
 ## Team Members
 
 | Name                 | Student Number |
