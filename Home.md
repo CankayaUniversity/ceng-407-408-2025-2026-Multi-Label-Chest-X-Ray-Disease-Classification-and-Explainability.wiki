@@ -13,6 +13,10 @@
 
 ## Advisor
 
+Assist.Prof. Dr. Abdül Kadir GÖRÜR
+
 ---
+
 #Contents
 
+# [[Page Name]]
