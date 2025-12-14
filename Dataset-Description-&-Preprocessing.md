@@ -16,3 +16,11 @@ The dataset has a multi-label structure for 14 thoracic diseases, including Atel
 
 
 ![Chord diagram displaying the distributions of 14 disease categories with co-occurrence statistics](https://github.com/user-attachments/assets/9ba076e8-b921-4ad5-842a-006ed3534997)
+
+### 2. Frontal View–Based Filtering
+
+First, we limit the dataset to chest X-ray images captured in the posterior–anterior (PA) view. We read the original metadata file and select only the rows where the **View Position** column is set to *PA*. Next, we scan the image directory tree and copy the corresponding PA images into a new folder named `FinalDataset_PA`.
+
+After this step, we save a filtered metadata file, `metadata_pa_only.csv`, which contains information only for the selected PA images. Additionally, we generate a simple CSV file called `image_names_pa_only.csv` that stores only the names of the PA images.
+
+We then rearrange the original training and testing splits for this PA-only subset. Using the filtered metadata, we create a set from the **Image Index** column. This set is used to filter the original `train_val_list.txt` and `test_list.txt` files. For each file, we retain only the entries whose image names appear in the PA set and write the results to `train_list_pa.txt` and `test_list_pa.txt`. As a result, all images listed in the training and testing files are PA-view images and are guaranteed to exist in the `FinalDataset_PA` directory.
