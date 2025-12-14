@@ -4,14 +4,14 @@
 
 #### 1.1 NIH ChestX-ray14
 
-The NIH ChestX-ray14 dataset contains 112,120 frontal chest X-ray images labelled for 14 different thoracic diseases, and it has become one of the most commonly used datasets in this research field. The dataset is comprised of posterior–anterior (images taken with the patient facing the detector) and anterior–posterior (images taken with the patient facing the machine) X-ray images, along with various details on each patient. All images in the dataset have a standard format of grayscale 1024×1024 images.
+The NIH ChestX-ray14 dataset contains 112,120 frontal chest X-ray images labelled for 14 different thoracic diseases, and it has become one of the most commonly used datasets in this research field. The dataset is comprised of posterior-anterior (images taken with the patient facing detector) and anterior–posterior (images taken with the patient facing machine) X-ray images along with various details on each patient. All images in the dataset have a standard format of grayscale 1024x1024 images [1].
 
 ![Eight visual examples of common thorax diseases](https://github.com/user-attachments/assets/369830b1-c367-4f01-a8d7-7feee99048d0)
 
 
 #### 1.2 Label Information
 
-The dataset has a multi-label structure for 14 thoracic diseases, including Atelectasis, Consolidation, Infiltration, Pneumothorax, Edema, Emphysema, Fibrosis, Effusion, Pneumonia, Pleural Thickening, Cardiomegaly, Nodule, Mass, and Hernia. The labelling for the images has been done using NLP techniques applied to real radiologist reports. Due to the uncertain nature of NLP methods, the dataset contains some uncertain labels. However, the overall label accuracy of the dataset exceeds 90%. The dataset also suffers from class imbalance. While some classes have over 20,000 associated labels, others contain only around 2,000 samples. To address this issue, we plan to utilize weighted learning in our model.
+	The dataset has a multi-label structure for 14 thoracic diseases including Atelectasis, Consolidation, Infiltration, Pneumothorax, Edema, Emphysema, Fibrosis, Effusion, Pneumonia, Pleural Thickening, Cardiomegaly, Nodule, Mass and Hernia. The labelling for the images has been done with the use of NLP techniques on real radiologist reports. Due to the uncertain nature of NLPs, the dataset contains some uncertain labels. However, the overall label accuracy of the dataset is >90%. The dataset also contains an issue due to the class imbalance of images. Although some classes have over 20,000 labels associated with them, there are also those with only around 2000 labels. To get around this issue we are planning to utilize weighted learning in our model [1].
 
 
 ![Chord diagram displaying the distributions of 14 disease categories with co-occurrence statistics](https://github.com/user-attachments/assets/9ba076e8-b921-4ad5-842a-006ed3534997)
@@ -46,15 +46,12 @@ We then rearrange the original training and testing splits for this PA-only subs
 
 
 
-We plan to apply an intensity enhancement pipeline to chest X-ray images in the dataset. First, we will normalize each image to the range of [0,1]. Then, we will keep that range as a single grayscale channel. Later, we will apply gamma correction (γ = 1.2), CLAHE with a low clip limit, and an unsharp mask for sharpening. All of these steps are planned to improve contrast and make the images more understandable for our system. For each image, we plan to load it as a grayscale image with PIL and convert 16-bit images to 8-bit if necessary. We will then apply the enhancement pipeline and resize the result to 224×224 pixels using Albumentations (this will be needed for our deep learning model). After that, we will create a 3-channel RGB image by repeating the same grayscale channel three times, scale the values to [0, 255], convert to 8-bit, and save the result. This will give us images in a standard 224×224 RGB format as desired.
+We plan to apply an intensity enhancement pipeline to chest X-ray images in the dataset. First, we will normalize each image to the range of [0,1]. Then, we will keep that range as a single grayscale channel. Later, we will apply gamma correction (γ = 1.2), CLAHE with a low clip limit, and an unsharp mask for sharpening [3][5]. All of these steps are planned to improve contrast and make the images more understandable for our system. For each image, we plan to load it as a grayscale image with PIL and convert 16-bit images to 8-bit if necessary. We will then apply the enhancement pipeline and resize the result to 224×224 pixels using Albumentations (this will be needed for our deep learning model). After that, we will create a 3-channel RGB image by repeating the same grayscale channel three times, scale the values to [0, 255], convert to 8-bit, and save the result. This will give us images in a standard 224×224 RGB format as desired.
 
 
 
 
 #### 3.2. Scenario 2:
-<img width="389" height="389" alt="image" src="https://github.com/user-attachments/assets/0ce39871-bdd2-4966-81bf-e82996ee5d5e" />
-<img width="395" height="395" alt="image" src="https://github.com/user-attachments/assets/238aa517-80c3-45ac-b42d-aff4b72f8bd1" />
-
 
 <table>
   <tr>
@@ -69,6 +66,8 @@ We plan to apply an intensity enhancement pipeline to chest X-ray images in the 
   </tr>
 </table>
 
+	We plan to use a second preprocessing pipeline based on OpenCV and NumPy. First of all, we will take each input image and convert them to 8-bit grayscale in the range of [0, 255]. Then, we will make sure the image has a single channel and apply a median filter [4]. This method will reduce noise in images while keeping their edges. After that, we will use CLAHE to increase local contrast and then apply a simple sharpening kernel to highlight important structures [3]. Finally, we will normalize the processed image back to the range of [0, 1] in float32 format.
+	For each image, we plan to load it as a grayscale image with PIL and run this pipeline. We will resize the processed output to 224×224 pixels with Albumentations. After resizing, we will create a 3-channel RGB image by repeating the grayscale channel three times. Finally, we will scale the values to [0, 255], convert them to 8-bit, and save the result. This will give us images in a standard 224×224 RGB format that our deep learning model can use.
 
 
 
