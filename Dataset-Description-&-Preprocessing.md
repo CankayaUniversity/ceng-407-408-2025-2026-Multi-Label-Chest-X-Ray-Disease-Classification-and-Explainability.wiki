@@ -8,7 +8,6 @@ The NIH ChestX-ray14 dataset contains 112,120 frontal chest X-ray images labelle
 
 ![Eight visual examples of common thorax diseases](https://github.com/user-attachments/assets/369830b1-c367-4f01-a8d7-7feee99048d0)
 
-*Figure 1. Eight visual examples of common thorax diseases*
 
 #### 1.2 Label Information
 
@@ -24,3 +23,10 @@ First, we limit the dataset to chest X-ray images captured in the posterior–an
 After this step, we save a filtered metadata file, `metadata_pa_only.csv`, which contains information only for the selected PA images. Additionally, we generate a simple CSV file called `image_names_pa_only.csv` that stores only the names of the PA images.
 
 We then rearrange the original training and testing splits for this PA-only subset. Using the filtered metadata, we create a set from the **Image Index** column. This set is used to filter the original `train_val_list.txt` and `test_list.txt` files. For each file, we retain only the entries whose image names appear in the PA set and write the results to `train_list_pa.txt` and `test_list_pa.txt`. As a result, all images listed in the training and testing files are PA-view images and are guaranteed to exist in the `FinalDataset_PA` directory.
+
+
+### 3. Image Processing Scenarios
+
+#### 3.1. Scenario 1:
+
+
