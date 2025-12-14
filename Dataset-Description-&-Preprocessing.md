@@ -66,10 +66,25 @@ We plan to apply an intensity enhancement pipeline to chest X-ray images in the 
   </tr>
 </table>
 
-	We plan to use a second preprocessing pipeline based on OpenCV and NumPy. First of all, we will take each input image and convert them to 8-bit grayscale in the range of [0, 255]. Then, we will make sure the image has a single channel and apply a median filter [4]. This method will reduce noise in images while keeping their edges. After that, we will use CLAHE to increase local contrast and then apply a simple sharpening kernel to highlight important structures [3]. Finally, we will normalize the processed image back to the range of [0, 1] in float32 format.
-	For each image, we plan to load it as a grayscale image with PIL and run this pipeline. We will resize the processed output to 224×224 pixels with Albumentations. After resizing, we will create a 3-channel RGB image by repeating the grayscale channel three times. Finally, we will scale the values to [0, 255], convert them to 8-bit, and save the result. This will give us images in a standard 224×224 RGB format that our deep learning model can use.
+We plan to use a second preprocessing pipeline based on OpenCV and NumPy. First of all, we will take each input image and convert them to 8-bit grayscale in the range of [0, 255]. Then, we will make sure the image has a single channel and apply a median filter [4]. This method will reduce noise in images while keeping their edges. After that, we will use CLAHE to increase local contrast and then apply a simple sharpening kernel to highlight important structures [3]. Finally, we will normalize the processed image back to the range of [0, 1] in float32 format. For each image, we plan to load it as a grayscale image with PIL and run this pipeline. We will resize the processed output to 224×224 pixels with Albumentations. After resizing, we will create a 3-channel RGB image by repeating the grayscale channel three times. Finally, we will scale the values to [0, 255], convert them to 8-bit, and save the result. This will give us images in a standard 224×224 RGB format that our deep learning model can use.
 
+#### 3.3. Scenario 3:
 
+<table>
+  <tr>
+    <td align="center">
+      <img width="395" height="395"
+           src="https://github.com/user-attachments/assets/945eb78a-6bda-49f4-8a26-276f74b1d3ea" />
+    </td>
+    <td align="center">
+      <img width="388" height="388"
+           src="https://github.com/user-attachments/assets/07c5c6f6-9af2-4b75-9360-96972975d26e" />
+    </td>
+  </tr>
+</table>
 
+We plan to use a second preprocessing pipeline based on OpenCV and NumPy. First of all, we will take each input image and convert them to 8-bit grayscale in the range of [0, 255]. Then, we will make sure the image has a single channel and apply a median filter [4]. This method will reduce noise in images while keeping their edges. After that, we will use CLAHE to increase local contrast and then apply a simple sharpening kernel to highlight important structures [3]. Finally, we will normalize the processed image back to the range of [0, 1] in float32 format. 
+
+For each image, we plan to load it as a grayscale image with PIL and run this pipeline. We will resize the processed output to 224×224 pixels with Albumentations. After resizing, we will create a 3-channel RGB image by repeating the grayscale channel three times. Finally, we will scale the values to [0, 255], convert them to 8-bit, and save the result. This will give us images in a standard 224×224 RGB format that our deep learning model can use.
 
 
