@@ -106,19 +106,23 @@ In this method, we plan to combine CLAHE and a Butterworth band-pass filter for 
 
 For each image, we will load it as a grayscale image with PIL, apply the CLAHE + Butterworth pipeline, and then resize the result to 224×224 pixels using Albumentations. After resizing, we will create a 3-channel RGB image by repeating the grayscale channel three times, scale the values to [0, 255], convert to 8-bit, and save the result. This will give us a 224×224 RGB format that our deep learning model can use.
 
-4.References:
+### 4.References:
 	[1] National Institutes of Health, “NIH Chest X-rays Dataset,” Kaggle, [Online]. 
 Available: https://www.kaggle.com/datasets/nih-chest-xrays/data. 
 Accessed: 9 Dec. 2025.
+
 	[2] A. Giełczyk, A. Marciniak, M. Tarczewska & Z. Lutowski, “Pre-processing methods in chest X-ray image classification,” PLOS ONE, vol. 17, no. 4, e0265949, Apr. 2022. 
 Available: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0265949
 Accessed: 9 Dec. 2025.
+
 	[3] IEEE Xplore, “Article (document no. 10955260),” [Online]. 
 Available: https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10955260. 
 Accessed: 9 Dec. 2025.
+
  	[4] “Median Filter – an overview,” ScienceDirect Topics, Elsevier, [Online]. 
 Available: https://www.sciencedirect.com/topics/engineering/median-filter. 
 Accessed: 9 Dec. 2025.
+
       [5] N. F. Sahib and Z. A. Hashim, “Contrast Image Enhancement by Gamma Correction,” Computer Engineering and Intelligent Systems, vol. 9, no. 7, 2018. 
 Available: https://scispace.com/pdf/contrast-image-enhancement-by-gamma-correction-3upr34p2k1.pdf. 
 Accessed: 9 Dec. 2025.
