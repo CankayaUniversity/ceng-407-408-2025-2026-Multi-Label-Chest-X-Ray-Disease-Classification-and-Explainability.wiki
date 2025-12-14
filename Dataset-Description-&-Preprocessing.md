@@ -48,3 +48,29 @@ We then rearrange the original training and testing splits for this PA-only subs
 
 We plan to apply an intensity enhancement pipeline to chest X-ray images in the dataset. First, we will normalize each image to the range of [0,1]. Then, we will keep that range as a single grayscale channel. Later, we will apply gamma correction (γ = 1.2), CLAHE with a low clip limit, and an unsharp mask for sharpening. All of these steps are planned to improve contrast and make the images more understandable for our system. For each image, we plan to load it as a grayscale image with PIL and convert 16-bit images to 8-bit if necessary. We will then apply the enhancement pipeline and resize the result to 224×224 pixels using Albumentations (this will be needed for our deep learning model). After that, we will create a 3-channel RGB image by repeating the same grayscale channel three times, scale the values to [0, 255], convert to 8-bit, and save the result. This will give us images in a standard 224×224 RGB format as desired.
 
+
+
+
+#### 3.2. Scenario 2:
+<img width="389" height="389" alt="image" src="https://github.com/user-attachments/assets/0ce39871-bdd2-4966-81bf-e82996ee5d5e" />
+<img width="395" height="395" alt="image" src="https://github.com/user-attachments/assets/238aa517-80c3-45ac-b42d-aff4b72f8bd1" />
+
+
+<table>
+  <tr>
+    <td align="center">
+      <img width="395" height="395"
+           src="https://github.com/user-attachments/assets/238aa517-80c3-45ac-b42d-aff4b72f8bd1" />
+    </td>
+    <td align="center">
+      <img width="388" height="388"
+           src="https://github.com/user-attachments/assets/0ce39871-bdd2-4966-81bf-e82996ee5d5e" />
+    </td>
+  </tr>
+</table>
+
+
+
+
+
+
