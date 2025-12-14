@@ -42,7 +42,6 @@ We then rearrange the original training and testing splits for this PA-only subs
   </tr>
 </table>
 
-<p align="center"><em>Figure X. Example PA-view chest X-ray images.</em></p>
 
 
 
