@@ -41,4 +41,17 @@ Since unprocessed X-ray images generally contain noise and varying lighting cond
 	Figure-4: Bone Suppression
 </p>
 
+<p align="center">
+<img width="640" height="283" alt="image" src="https://github.com/user-attachments/assets/0bdb5973-9803-486f-9591-d5d5c8ebd88a" />
+	Figure-5: Frequency Domain Filtering
+</p>
 
+
+## 1.4.	Standardization for the Backend 
+
+Independent of the chosen preprocessing strategy, we decided to put our processed dataset in a standard format. This method ensured the compatibility with our backend system. For every image in our dataset, we resized the resolution to 224x224 pixels. Even though the X-rays images in our dataset are originally in grayscale format we converted them into a 3-channel RGB format by repeating the grayscale channel three times. This decision was made to give us the opportunity to use pre-trained deep learning architectures (DenseNet, ResNet, etc.) that expect 3-channel input by default.
+
+<p align="center">
+<img width="749" height="329" alt="image" src="https://github.com/user-attachments/assets/398847f5-c2a5-415c-9372-8452c1631c64" />
+	          Figure-6: Preprocessing Pipelines and Workflow Diagram
+</p>
