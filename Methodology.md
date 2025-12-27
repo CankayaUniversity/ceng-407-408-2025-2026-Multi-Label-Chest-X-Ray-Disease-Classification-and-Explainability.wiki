@@ -195,3 +195,36 @@ System resilience is important in this project, as it is in every project. For t
 
 If an invalid file is uploaded (anything other than an x-ray), the user will be notified with a `400 Bad Request` error and an explanatory text. Any issues that may occur on the server or model side will be prevented with a `500 Internal Server Error`. We will enhance the resilience of our system with numerous alerts and informative notifications for other potential issues of this nature.
 
+
+## 5. Frontend
+
+### 5.1. Frontend Interaction and User Interface Design
+
+This section of our report explains how the user will interact with our system through the Flutter-based frontend and how the results produced by the deep learning model will be presented to the user in a clear and understandable way.
+
+The Flutter application will act as the client side of the system and will be responsible only for user interaction and visualization. All heavy operations such as image preprocessing, model inference, and Grad-CAM generation will be handled on the backend side [13], [14].
+
+### 5.2. User Flow and Application Structure
+
+We plan to design the Flutter application with a simple and intuitive user flow. First, the user will be able to select a chest X-ray image from their device. After the image is selected, it will be displayed on the screen so that the user can confirm the correct image before analysis.
+
+Once the user starts the analysis, the selected image will be sent to the backend through the defined API endpoint. During this process, a loading indicator will be shown to inform the user that the analysis is in progress. After the backend completes the inference, the results will be sent back to the Flutter application and displayed to the user [15].
+
+### 5.3. Result Visualization and Grad-CAM Integration
+
+The results page of the application will display the predicted diseases together with their probability values. These values will help the user understand how confident the model is about each prediction.
+
+For model explainability, Grad-CAM heatmaps generated on the backend will be visualized in the Flutter interface.
+
+### 5.4. API Communication and Data Handling
+
+Image uploads will be handled using multipart requests, while prediction results and metadata will be transferred in JSON format [16], [17].
+
+On the client side, the received JSON responses will be parsed and mapped to internal data structures. This structure will allow the application to safely display disease probabilities, Grad-CAM image references, and possible error messages returned by the backend [18].
+
+### 5.5. Error Handling and User Feedback
+
+User experience and system robustness are important aspects of the frontend design. For this reason, the Flutter application will handle different error scenarios and provide informative feedback to the user.
+
+If no image is selected or an unsupported file is uploaded, the user will be warned before the request is sent. In case of network problems or server-side errors, meaningful messages will be displayed and the user will be allowed to retry the operation [17].
+
