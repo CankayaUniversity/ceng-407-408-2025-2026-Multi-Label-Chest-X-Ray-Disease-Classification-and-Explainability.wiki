@@ -104,3 +104,94 @@ We also plan to standardize model outputs before sending them to the UI. Since t
 The database layer will use MongoDB. This choice aligns with the structure of the generated outputs: for each inference run, the system produces a “package” that includes metadata, predictions, and links to images. This naturally fits MongoDB’s document-based storage model.
 Medical image ML pipelines change frequently during development—preprocessing steps may change, and model versions may be updated [10]. MongoDB’s flexible schema supports adding new fields or adjusting the stored structure without repeatedly redesigning strict relational tables, which supports faster iteration.
 
+## 3.4. Data Stored in MongoDB
+
+The system avoids locking into an overly rigid schema at an early stage while still defining core record categories required for organization and traceability:
+
+- **Image Records:**  
+  Unique identifiers, basic metadata, and file storage paths.
+
+- **Preprocessing Records:**  
+  Details of applied filters and preprocessing methods to ensure repeatability [12].
+
+- **Model Records:**  
+  Model version information and checkpoint locations, allowing identification of which model generated each prediction.
+
+- **Prediction Records:**  
+  Multi-label probability scores and final class labels determined using the thresholding strategy [9], [11].
+
+- **Explanation Records:**  
+  Grad-CAM configuration details (e.g., target layer) and references to generated heatmap files [8].
+
+<p align="center">
+<img width="737" height="497" alt="image" src="https://github.com/user-attachments/assets/a1761c92-dfa9-4154-acb0-2bd332c510ab" />
+	               
+Figure-11: This table shows the logical structure of our database and how we link images to their specific model predictions and preprocessing steps.
+</p>
+
+## 3.5. File Storage Strategy
+
+We plan to store large files, such as X-ray images and Grad-CAM overlays, as regular files on the storage layer rather than embedding them directly in the database. In MongoDB, only the file paths (URIs) will be stored. This strategy helps maintain database responsiveness and allows the frontend to retrieve images directly using the provided links.
+
+## 3.6. Inference Workflow
+
+When the backend receives an inference request, it follows a consistent processing pipeline:
+
+1. **Input Preparation:**  
+   The backend loads the selected image artifact (original or preprocessed), applies the required resizing and channel formatting expected by the model, and normalizes the input according to the model configuration.
+
+2. **Model Selection:**  
+   Inference is performed using a specific model version (checkpoint). The backend loads the corresponding weights and ensures label ordering remains consistent with training [9], [11].
+
+3. **Forward Pass and Outputs:**  
+   The model produces a probability score for each label in a multi-label setup. These probabilities are stored as the primary prediction output.
+
+4. **Decision Logic (Thresholding):**  
+   When required, a thresholding strategy converts probability scores into a predicted label set. The applied threshold configuration is recorded to prevent ambiguity in later analysis.
+
+A key design decision is that prediction results are not only displayed once but are stored as structured records linked to both the image reference and the model version that generated them. This enables future retrieval (e.g., displaying the most recent prediction for a given model) without rerunning inference.
+
+## 3.7. Explainability Workflow (Grad-CAM)
+
+Grad-CAM is integrated directly into the backend to function as a core explainability capability rather than as an external script [12]. This allows users to better understand which regions of the X-ray contribute most to the model’s predictions.
+
+Grad-CAM is treated as a separate action due to its higher computational cost compared to standard inference. The backend generates the heatmap, saves it as an image file, and stores the associated configuration settings in the database. This enables later inspection of how a specific model version produces explanations for individual cases.
+
+<p align="center">
+              
+<img width="534" height="556" alt="image" src="https://github.com/user-attachments/assets/ce770363-5b04-405b-b50e-827119b74ca8" />
+         
+Figure -12: An example of a JSON document from our database. It shows how we store the model's probability scores and the file paths for the Grad-CAM outputs in one place.
+
+</p>
+
+## 4. Backend
+
+### 4.1. Frontend Interaction and API Integration
+
+This section of our report explains the technical details of how our deep learning model will reach the end user and how data will be transferred.
+
+#### 4.1.1. API Design and Endpoints
+
+We plan to use a modular RESTful API architecture on the server side to handle Flutter/Web (client) requests. Of course, endpoints such as `POST /analyze`, `GET /results/{id}`, and `GET /history` will be defined for basic functions.
+
+The `POST /analyze` endpoint will be used as the gateway to initiate the analysis process when the user uploads the x-ray image. The `GET /results/{id}` endpoint will be where the results of the analysis and the outputs obtained through Grad-CAM are queried. `GET /history` is planned to be the structure that lists the user's past queries [13].
+
+#### 4.1.2. Data Format and Communication Protocol
+
+Due to platform independence and lightness, it has been decided that the format for all data exchanges on both the client and server sides will be JSON (JavaScript Object Notation). While this methodology and visual data are sent in the body of HTTP requests, the model's results, disease probabilities, and metadata will be communicated to the interface as JSON objects.
+
+#### 4.1.3. Integration Flow and Grad-CAM Visualization
+
+The file referencing method will be the most useful bridge for integrating the Grad-CAM heat maps generated by our model into the interface. This method will work as follows: the heatmap to be generated will be saved to a directory on the server side, and the URL link for this image will be shared in the JSON response returned to the interface.
+
+As a result, instead of large image data being pulled directly into the database, it will be loaded as a media object via the server.
+
+Analysis results and Grad-CAM outputs transmitted via the API are permanently stored on the backend for later access and traceability. This enables the system to support both real-time analysis and the management of past results.
+
+#### 4.1.4. Error Handling and Status Codes
+
+System resilience is important in this project, as it is in every project. For this reason, we are considering developing an integrated structure with HTTP Status Codes for potential risks.
+
+If an invalid file is uploaded (anything other than an x-ray), the user will be notified with a `400 Bad Request` error and an explanatory text. Any issues that may occur on the server or model side will be prevented with a `500 Internal Server Error`. We will enhance the resilience of our system with numerous alerts and informative notifications for other potential issues of this nature.
+
