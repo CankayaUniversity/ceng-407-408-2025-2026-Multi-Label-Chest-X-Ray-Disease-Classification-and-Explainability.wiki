@@ -7,6 +7,9 @@ Before starting the training process, we decided to filter the dataset based on 
 
 <p align="center">
   <img width="543" height="487" alt="image" src="https://github.com/user-attachments/assets/30bbcb7e-cf68-420f-94be-e70bac548362" />
+</p>
+
+<p align="center">
 Figure-1: Dataset Analysis and Filtering Workflow Diagram
 </p>
 
@@ -28,8 +31,11 @@ Since unprocessed X-ray images generally contain noise and varying lighting cond
 
 <p align="center">
 <img width="689" height="310" alt="image" src="https://github.com/user-attachments/assets/1d5b9d5d-9c41-4775-82f9-a3364a7f0114" />
+</p>
+<p align="center">
 	Figure-2: Intensity Enhancement
 </p>
+
 
 <p align="center">
 <img width="693" height="314" alt="image" src="https://github.com/user-attachments/assets/bcc9ddfc-b515-4429-8758-18bf7e156c4c" />
@@ -40,14 +46,20 @@ Since unprocessed X-ray images generally contain noise and varying lighting cond
 
 <p align="center">
 <img width="645" height="298" alt="image" src="https://github.com/user-attachments/assets/5fad0b38-bc72-4346-8400-eff6eae19097" />
-	Figure-4: Bone Suppression
 </p>
 
 <p align="center">
-<img width="640" height="283" alt="image" src="https://github.com/user-attachments/assets/0bdb5973-9803-486f-9591-d5d5c8ebd88a" />
-	Figure-5: Frequency Domain Filtering
+	Figure-4: Bone Suppression
 </p>
 
+
+<p align="center">
+<img width="640" height="283" alt="image" src="https://github.com/user-attachments/assets/0bdb5973-9803-486f-9591-d5d5c8ebd88a" />
+</p>
+
+<p align="center">
+	Figure-5: Frequency Domain Filtering
+</p>
 
 ## 1.4.	Standardization for the Backend 
 
