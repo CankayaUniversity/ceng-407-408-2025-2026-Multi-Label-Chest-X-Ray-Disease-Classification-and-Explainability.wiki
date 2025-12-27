@@ -33,6 +33,8 @@ Since unprocessed X-ray images generally contain noise and varying lighting cond
 
 <p align="center">
 <img width="693" height="314" alt="image" src="https://github.com/user-attachments/assets/bcc9ddfc-b515-4429-8758-18bf7e156c4c" />
+</p>
+<p align="center">
 	Figure-3: Noise Reduction
 </p>
 
