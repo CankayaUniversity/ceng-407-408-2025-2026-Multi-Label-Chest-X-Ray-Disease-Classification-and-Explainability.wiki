@@ -4,3 +4,8 @@ Selection and the analysis of the dataset for this project, we selected the NIH 
 
 ## 1.2.	Dataset Filtering (PA view only)
 Before starting the training process, we decided to filter the dataset based on the position of X-Ray views. The original dataset contains both Anterior-Posterior (AP) and Posterior-Anterior (PA) views. We chose to limit our dataset to PA views only, as they usually offer better standardization for deep learning models. We implemented a script that scanned the metadata and selected only the rows where the position of data was labeled as "PA". Based on this filtered list, we recreated the file directory and updated the training/testing split to ensure that no AP images were included in our final dataset.
+
+<p align="center">
+  <img width="543" height="487" alt="image" src="https://github.com/user-attachments/assets/30bbcb7e-cf68-420f-94be-e70bac548362" />
+</p>
+Figure-1: Dataset Analysis and Filtering Workflow Diagram
