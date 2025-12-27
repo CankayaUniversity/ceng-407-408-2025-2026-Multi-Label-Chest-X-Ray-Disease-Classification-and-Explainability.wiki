@@ -67,6 +67,9 @@ Independent of the chosen preprocessing strategy, we decided to put our processe
 
 <p align="center">
 <img width="749" height="329" alt="image" src="https://github.com/user-attachments/assets/398847f5-c2a5-415c-9372-8452c1631c64" />
+</p>
+
+<p align="center">
 	          Figure-6: Preprocessing Pipelines and Workflow Diagram
 </p>
 
@@ -76,14 +79,20 @@ We have chosen DenseNet as the backbone of our model due to its proven success i
 
 <p align="center">
 <img width="947" height="209" alt="image" src="https://github.com/user-attachments/assets/ed8274ca-c73f-40ba-a69b-6545c6c99bf6" />
+</p>
+<p align="center">
 	          Figure-7: High Level Architecture of DenseNet-121
 </p>
+
 
 ## 2.2.	Convolutional Block Attention Module (CBAM)
 CBAM is an attention module comprised of two smaller components called channel attention module and spatial attention module respectively [7]. Neither component affects the input or output sizes of the layers before and after them thus allowing for easy insertion into our model. 
 
 <p align="center">
 <img width="488" height="406" alt="image" src="https://github.com/user-attachments/assets/76c352ff-7ece-463d-b116-2562cecc5b2d" />
+</p>
+
+<p align="center">
 	          Figure-8: High Level Architecture of CBAM
 </p>
 
@@ -104,6 +113,9 @@ Grad-CAM will be integrated into the model outputs to improve model interpretabi
 
 <p align="center">
 <img width="841" height="418" alt="image" src="https://github.com/user-attachments/assets/74345e1d-27f8-4e63-9600-dd27e9069357" />
+</p>
+
+<p align="center">
 	                   Figure-10: Original X-ray Image and The Grad-CAM Heatmap of The Same Image
 </p>
 
@@ -139,9 +151,12 @@ The system avoids locking into an overly rigid schema at an early stage while st
 
 <p align="center">
 <img width="737" height="497" alt="image" src="https://github.com/user-attachments/assets/a1761c92-dfa9-4154-acb0-2bd332c510ab" />
-	               
+</p>
+
+<p align="center">
 Figure-11: This table shows the logical structure of our database and how we link images to their specific model predictions and preprocessing steps.
 </p>
+
 
 ## 3.5. File Storage Strategy
 
@@ -171,13 +186,13 @@ Grad-CAM is integrated directly into the backend to function as a core explainab
 
 Grad-CAM is treated as a separate action due to its higher computational cost compared to standard inference. The backend generates the heatmap, saves it as an image file, and stores the associated configuration settings in the database. This enables later inspection of how a specific model version produces explanations for individual cases.
 
-<p align="center">
-              
+<p align="center">       
 <img width="534" height="556" alt="image" src="https://github.com/user-attachments/assets/ce770363-5b04-405b-b50e-827119b74ca8" />
-         
-Figure -12: An example of a JSON document from our database. It shows how we store the model's probability scores and the file paths for the Grad-CAM outputs in one place.
-
 </p>
+<p align="center">
+Figure-12: An example of a JSON document from our database. It shows how we store the model's probability scores and the file paths for the Grad-CAM outputs in one place.
+</p>
+
 
 ## 4. Backend
 
