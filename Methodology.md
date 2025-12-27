@@ -228,3 +228,31 @@ User experience and system robustness are important aspects of the frontend desi
 
 If no image is selected or an unsupported file is uploaded, the user will be warned before the request is sent. In case of network problems or server-side errors, meaningful messages will be displayed and the user will be allowed to retry the operation [17].
 
+# 6. References
+[1] National Institutes of Health, “NIH Chest X-rays Dataset,” Kaggle, [Online].
+Available: https://www.kaggle.com/datasets/nih-chest-xrays/data.
+Accessed: 19 Dec. 2025.
+[2] A. Giełczyk, A. Marciniak, M. Tarczewska & Z. Lutowski, “Pre-processing
+methods in chest X-ray image classification,” PLOS ONE, vol. 17, no. 4, e0265949, Apr.
+2022.
+Available: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0265949
+Accessed: 19 Dec. 2025.
+[3] IEEE Xplore, “Article (document no. 10955260),” [Online].
+Available: https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10955260.
+Accessed: 19 Dec. 2025.
+[4] “Median Filter – an overview,” ScienceDirect Topics, Elsevier, [Online].
+Available: https://www.sciencedirect.com/topics/engineering/median-filter.
+Accessed: 19 Dec. 2025.
+[5] N. F. Sahib and Z. A. Hashim, “Contrast Image Enhancement by Gamma
+Correction,” Computer Engineering and Intelligent Systems, vol. 9, no. 7, 2018.
+Available: https://scispace.com/pdf/contrast-image-enhancement-by-gamma-
+correction-3upr34p2k1.pdf.
+Accessed: 19 Dec. 2025.
+[6] G. Huang, Z. Liu, L. van der Maaten, and K. Q. Weinberger, “Densely Connected Convolutional Networks,” Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2017, [Online].
+Available: https://arxiv.org/abs/1608.06993
+Accessed: 20 Dec. 2025.
+[7] S. Woo, J. Park, J.-Y. Lee, and I. S. Kweon, “CBAM: Convolutional Block Attention Module,” Proceedings of the European Conference on Computer Vision (ECCV), 2018, [Online].
+Available: https://arxiv.org/abs/1807.06521
+Accessed: 20 Dec. 2025.
+[8] R. R. Selvaraju, M. Cogswell, A. Das, R. Vedantam, D. Parikh, and D. Batra, “Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization,” IEEE 
+
