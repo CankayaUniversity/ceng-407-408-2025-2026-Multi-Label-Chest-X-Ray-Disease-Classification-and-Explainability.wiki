@@ -19,13 +19,17 @@ dataset characteristics, and explainability methods, in an attempt to understand
 ## 2.2.	Deep Learning and Convolutional Neural Networks
 2.2.1.	Fundamentals of Convolutional Neural Networks
 Convolutional Neural Networks are a type of deep learning model particularly suited for image classification due to their ability to extract features via convolutional layers. Convolutional layers apply filters to the input image to learn patterns such as edges, textures, or shapes. As data goes through layers, the model learns how to recognize objects such as organs or lesions in medical images. Pooling layers are used to reduce the size of feature maps to decrease the computational cost and to allow the model to only focus on the most significant information. Activation functions are used to add non-linearity to models to allow models to learn more complex patterns. By applying these layers several times, models learn to differentiate and classify images effectively.
-2.2.2.	Transfer Learning in CNN Based Medical Imaging
+
+### 2.2.2.	Transfer Learning in CNN Based Medical Imaging
 Due to the limited availability of medical image datasets, transfer learning is widely adopted in an effort to make the most of the lacking data. CNNs that have been pre- trained on large datasets to detect general objects are fine-tuned on chest X-ray images [2,7]. This method allows models to benefit from the detection capabilities of the pre-trained models, while still being customizable enough for optimization for medical images. This approach also decreases the required training time for models as less work needs to be done during feature extraction compared to a standard CNN model. Although there are many different pre-trained model alternatives with different capabilities, ResNet, AlexNet and DenseNet appear to be the most popular [1,2,4,5,6,7].
-2.2.3.	CNN Architectures Used in Chest X-Ray Analysis
-2.2.3.1.	AlexNet
+
+## 2.2.3.	CNN Architectures Used in Chest X-Ray Analysis
+### 2.2.3.1.	AlexNet
 AlexNet has been applied in chest X-ray classification for pneumonia and other thoracic diseases. For example, [7] used AlexNet for pneumonia detection, reporting around 81% accuracy. In another study, [5] combined AlexNet features with image processing methods to classify multiple thoracic conditions.
-2.2.3.2.	ResNet & DenseNet
+
+### 2.2.3.2.	ResNet & DenseNet
 More modern CNNs, such as ResNet and DenseNet, are widely used due to better feature extraction and deeper architectures. Comparative studies on tuberculosis and COVID-19 detection show that DenseNet121 and ResNet variants achieve high AUC scores and outperform AlexNet in multi-label chest X-ray classification [1,2,3,4,6].
-2.2.3.3.	Transformer (SwinCheX)
+
+### 2.2.3.3.	Transformer (SwinCheX)
 Although CNNs dominate, transformer-based architectures have begun to emerge. SwinCheX [6] applied a Swin Transformer backbone to the ChestX-ray14 dataset and achieved an average AUC of 0.810, demonstrating that transformer architectures can also perform competitively in medical imaging tasks.
 
