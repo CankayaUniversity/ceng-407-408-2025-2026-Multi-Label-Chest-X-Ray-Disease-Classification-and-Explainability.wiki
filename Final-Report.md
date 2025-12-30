@@ -261,3 +261,86 @@ Since unprocessed X-ray images generally contain noise or varying lighting condi
 -	**Bone Suppression:** We experimented with a bone suppression technique to prevent the ribs from hiding lung abnormalities. We achieved this by subtracting a blurred version of the image from the original. That caused reducing the brightness of the bone structures and made the soft tissue clearer [10].
 -	**Frequency Domain Filtering:** Finally, we tested a method combining CLAHE with a Butterworth band-pass filter. This allowed us to emphasize specific structural details in the frequency domain while removing high-frequency noise [9],[10].
 
+
+<p align="center">
+<img width="683" height="307" alt="image" src="https://github.com/user-attachments/assets/2667bfa6-678d-488c-a78c-dd438309637c" />
+
+</p>
+<p align="center">
+Figure 12. Intensity Enhancement
+</p>
+
+
+<p align="center">
+           
+<img width="707" height="320" alt="image" src="https://github.com/user-attachments/assets/98608fb0-8023-4584-887e-0009c3b3d665" />
+
+</p>
+<p align="center">
+Figure 13. Noise Reduction
+</p>
+
+
+<p align="center">
+<img width="640" height="296" alt="image" src="https://github.com/user-attachments/assets/dfa369bc-51c6-4453-a948-f861bc78ba55" />
+
+</p>
+<p align="center">
+Figure 14. Bone Suppression
+</p>
+
+
+
+<p align="center">
+<img width="628" height="278" alt="image" src="https://github.com/user-attachments/assets/b068ba08-b0ba-43c9-8a0e-4ae1ec8a4e49" />
+
+</p>
+<p align="center">
+Figure 15. Frequency Domain Filtering
+</p>
+
+
+
+
+
+
+### 4.1.4.	Standardization for the Backend
+Independent of the chosen preprocessing strategy, we decided to put our processed dataset in a standard format. This method ensured the compatibility with our backend system. For every image in our dataset, we resized the resolution to 224x224 pixels. Even though the X-rays images in our dataset are originally in grayscale format we converted them into a 3- channel RGB format by repeating the grayscale channel three times. This decision was made to give us the opportunity to use pre-trained deep learning architectures (DenseNet, ResNet, etc.) that expect 3-channel input by default.
+
+
+<p align="center">
+<img width="741" height="314" alt="image" src="https://github.com/user-attachments/assets/4dd26349-95bb-4cc2-b41a-b2a729c48805" />
+</p>
+<p align="center">
+Figure 16. Preprocessing Pipelines and Workflow Diagram
+</p>
+
+
+
+## 4.2.	Model Architecture
+### 4.2.1.	DenseNet-121 Backbone
+We have chosen DenseNet as the backbone of our model due to its proven success in medical image classification tasks. The dense connectivity technique used in DenseNet allows the outputs of previous layers to be utilized in all future layers within a dense
+
+ block in the model, which mitigates the possible vanishing gradient issues we may encounter [6]. The pretrained ImageNet weights of DenseNet also allow for faster convergence and stable training. The segmented structure of DenseNet allows for the insertion of different modules between its dense blocks, which is perfect for our project. The dense blocks are made up of bottleneck layers with dense connectivity and make up a large part of the model. Bottleneck layers start with batch normalization and ReLU followed by a 1x1 convolutional layer, after which another batch normalization and ReLU, and end with one final 3x3 convolutional layer [15].
+
+<p align="center">
+<img width="952" height="210" alt="image" src="https://github.com/user-attachments/assets/95e2bb7a-ea51-4e53-833c-5d5eeb7f1da6" /></p>
+<p align="center">
+Figure 17. High Level Architecture of DenseNet-121
+</p>
+
+### 4.2.2.	Convolutional Block Attention Module (CBAM)
+CBAM is an attention module comprised of two smaller components called channel attention module and spatial attention module respectively [16]. Neither component affects the input or output sizes of the layers before and after them thus allowing for easy insertion into our model.
+
+
+<p align="center">
+<img width="493" height="410" alt="image" src="https://github.com/user-attachments/assets/42916809-7b92-4108-af92-6b984c797b22" />
+</p>
+<p align="center">
+Figure 18. High Level Architecture of CBAM
+</p>
+
+### 4.2.2.	Convolutional Block Attention Module (CBAM)
+CBAM is an attention module comprised of two smaller components called channel attention module and spatial attention module respectively [16]. Neither component affects the input or output sizes of the layers before and after them thus allowing for easy insertion into our model.
+
+
