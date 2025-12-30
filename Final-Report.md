@@ -123,9 +123,7 @@ The dataset has a multi-label structure for 14 thoracic diseases including Atele
 
 
 <p align="center>
-
-Figure 2. Chord diagram displaying the distributions of 14 disease categories with co-occurrence statistics
-
+<img width="604" height="595" alt="image" src="https://github.com/user-attachments/assets/509899eb-933a-4d2d-8e6f-bc06475796ae" />
 </p>
 <p align="center>
 Figure 2. Chord diagram displaying the distributions of 14 disease categories with co-occurrence statistics
