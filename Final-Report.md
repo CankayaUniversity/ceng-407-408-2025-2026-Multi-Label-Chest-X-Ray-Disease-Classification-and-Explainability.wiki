@@ -162,8 +162,34 @@ For each image, we plan to load it as a grayscale image with PIL and convert 16-
 
 ### 3.3.2.	Scenario 2:
 
+<table>
+  <tr>
+    <td align="center">
+      <img width="395" height="395"
+           src="https://github.com/user-attachments/assets/238aa517-80c3-45ac-b42d-aff4b72f8bd1" />
+    </td>
+    <td align="center">
+      <img width="388" height="388"
+           src="https://github.com/user-attachments/assets/0ce39871-bdd2-4966-81bf-e82996ee5d5e" />
+    </td>
+  </tr>
+</table>
+
 
 We plan to use a second preprocessing pipeline based on OpenCV and NumPy. First of all, we will take each input image and convert them to 8-bit grayscale in the range of [0, 255]. Then, we will make sure the image has a single channel and apply a median filter [11]. This method will reduce noise in images while keeping their edges. After that, we will use CLAHE to increase local contrast and then apply a simple sharpening kernel to highlight important structures [10]. Finally, we will normalize the processed image back to the range of [0, 1] in float32 format.
 
 For each image, we plan to load it as a grayscale image with PIL and run this pipeline. We will resize the processed output to 224×224 pixels with Albumentations. After resizing, we will create a 3-channel RGB image by repeating the grayscale channel three times. Finally, we will scale the values to [0, 255], convert them to 8-bit, and save the result. This will give us images in a standard 224×224 RGB format that our deep learning model can use.
+
+
+
+
+### 3.3.3.	Scenario 3:
+
+
+
+
+
+In this scenario, we plan to use a simple bone suppression step for chest X-ray images. First of all, we will take each input image and convert them to 8-bit grayscale in the range of [0, 255]. Then we will make sure the image has a single channel and apply a Gaussian blur to obtain a “bone-like” structure. Next, we will subtract a weighted part of this blurred image(original) to reduce the level of brightness of bones. After that, we will apply CLAHE to increase local contrast [3]. Finally, we will normalize the result to the [0, 1] range as a float32 image. The goal is to suppress bones and make soft tissue regions (lungs), more visible.
+
+For each file, we will load the image in grayscale mode using PIL and convert it to a NumPy array. We will then apply the bone suppression processing and prepare the output for resizing by adding a channel dimension. The processed image will be resized to 224×224 pixels with Albumentations. After resizing, we will create a 3-channel RGB image by repeating the same grayscale channel three times. Last, we will scale the pixel values to [0, 255], convert them to 8- bit, and save the result to disk. This will give us bone-suppressed images in a standard 224×224 RGB format that our deep learning model can use.
 
