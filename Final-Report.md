@@ -97,5 +97,46 @@ Overall, the literature shows DenseNet-121 based architectures as the most commo
 
 
 
+## 2.6.	Conclusion
+Deep learning has allowed multi-label chest X-ray classification to advance to a state where it’s viable in the real world. CNNs such as DenseNet-121 achieve high accuracy
+on the NIH ChestX-ray14 and the CheXpert datasets. Explainable AI techniques such as Grad-CAM have allowed doctors to visually understand model predictions, improving the interpretability of the models. Difficulties remain in handling rare or subtle diseases, uncertain or wrong labels and incorporating new data sources that may be relevant to patients. Future research can focus on higher resolution XAI, and optimizing architectures to improve clinical utility. This literature review demonstrates that while there has been significant development in the area, more attention towards explainability and dataset quality is required for real world adoption of this new technology as a form of trusted medical diagnosis.
+
+
+
+
+# 3.	DATASET DESCRIPTION & PREPROCESSING
+## 3.1.	Dataset Description
+
+### 3.1.1.	NIH ChestX-ray14
+The NIH ChestX-ray14 dataset contains 112,120 frontal chest X-ray images labelled for 14 different thoracic diseases, and it has become one of the most commonly used datasets in this research field. The dataset is comprised of posterior- anterior (images taken with the patient facing detector) and anterior–posterior (images taken with the patient facing machine) X-ray images along with various details on each patient. All images in the dataset have a standard format of grayscale 1024x1024 images [8].
+
+<p align="center>
+<img width="814" height="477" alt="image" src="https://github.com/user-attachments/assets/42a9e9ba-41fa-4773-9b1e-d62bf0dbe145" />
+</p>
+<p align="center>
+Figure 1. Eight visual examples of common thorax diseases
+</p>
+
+
+### 3.1.2.	Label Information
+The dataset has a multi-label structure for 14 thoracic diseases including Atelectasis, Consolidation, Infiltration, Pneumothorax, Edema, Emphysema, Fibrosis, Effusion, Pneumonia, Pleural Thickening, Cardiomegaly, Nodule, Mass and Hernia. The labelling for the images has been done with the use of NLP techniques on real radiologist reports. Due to the uncertain nature of NLPs, the dataset contains some uncertain labels. However, the overall label accuracy of the dataset is >90%. The dataset also contains an issue due to the class imbalance of images. Although some classes have over 20,000 labels associated with them, there are also those with only around 2000 labels. To get around this issue we are planning to utilize weighted learning in our model [8].
+
+
+<p align="center>
+
+Figure 2. Chord diagram displaying the distributions of 14 disease categories with co-occurrence statistics
+
+</p>
+<p align="center>
+Figure 2. Chord diagram displaying the distributions of 14 disease categories with co-occurrence statistics
+</p>
+
+### 3.2.	Frontal View–Based Filtering
+
+First, we limit the dataset to chest X-ray images in posterior–anterior (PA) view. We read the original metadata file and select only the rows where the “View Position” column is “PA”. Next, we scan the image directory tree and copy these PA images into a new folder called FinalDataset_PA. After this step, we save a filtered metadata file (metadata_pa_only.csv) that includes only the copied images. We also save a simple CSV file (image_names_pa_only.csv) that contains only the PA image names.
+
+Then, we rearrange the original train and test splits for this PA-only subset. We read the PA metadata and create a set from the “Image Index” column. Using this set, we filter the original train_val_list.txt and test_list.txt files. For both of the file, we keep only the lines
+ 
+whose image name is in the PA set and write these lines into train_list_pa.txt and test_list_pa.txt. As a result of this way, every image in the train and test lists is a PA image that exists in the FinalDataset_PA directory.
 
 
