@@ -110,10 +110,10 @@ on the NIH ChestX-ray14 and the CheXpert datasets. Explainable AI techniques suc
 ### 3.1.1.	NIH ChestX-ray14
 The NIH ChestX-ray14 dataset contains 112,120 frontal chest X-ray images labelled for 14 different thoracic diseases, and it has become one of the most commonly used datasets in this research field. The dataset is comprised of posterior- anterior (images taken with the patient facing detector) and anterior–posterior (images taken with the patient facing machine) X-ray images along with various details on each patient. All images in the dataset have a standard format of grayscale 1024x1024 images [8].
 
-<p align="center>
+<p align="center">
 <img width="814" height="477" alt="image" src="https://github.com/user-attachments/assets/42a9e9ba-41fa-4773-9b1e-d62bf0dbe145" />
 </p>
-<p align="center>
+<p align="center">
 Figure 1. Eight visual examples of common thorax diseases
 </p>
 
@@ -122,10 +122,10 @@ Figure 1. Eight visual examples of common thorax diseases
 The dataset has a multi-label structure for 14 thoracic diseases including Atelectasis, Consolidation, Infiltration, Pneumothorax, Edema, Emphysema, Fibrosis, Effusion, Pneumonia, Pleural Thickening, Cardiomegaly, Nodule, Mass and Hernia. The labelling for the images has been done with the use of NLP techniques on real radiologist reports. Due to the uncertain nature of NLPs, the dataset contains some uncertain labels. However, the overall label accuracy of the dataset is >90%. The dataset also contains an issue due to the class imbalance of images. Although some classes have over 20,000 labels associated with them, there are also those with only around 2000 labels. To get around this issue we are planning to utilize weighted learning in our model [8].
 
 
-<p align="center>
+<p align="center">
 <img width="604" height="595" alt="image" src="https://github.com/user-attachments/assets/509899eb-933a-4d2d-8e6f-bc06475796ae" />
 </p>
-<p align="center>
+<p align="center">
 Figure 2. Chord diagram displaying the distributions of 14 disease categories with co-occurrence statistics
 </p>
 
