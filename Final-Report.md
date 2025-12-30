@@ -11,7 +11,7 @@ While high accuracy is essential, clinical integration requires that these model
 
 # 2.	Literature Review
 
-# 2.1.	Introduction
+## 2.1.	Introduction
 Chest X-ray images play an important role in diagnosing thoracic conditions, including pneumonia, cardiomegaly, and atelectasis [1,4]. The increasing volume of medical images, along with limited expert availability, has motivated the development of automated diagnosis systems based on deep learning [2]. Multi-label classification is particularly challenging in this context, as a single chest X-ray image may indicate multiple illnesses. Convolutional neural networks (CNNs) have become the dominant approach for image based medical diagnosis [2]. Transfer learning from large scale datasets such as ImageNet has further improved performance gains by providing pre-trained feature extractors. Alongside high classification accuracy, explainability has become one of the most important requirements for adoption in hospitals. Explainable AI (XAI) methods, such as Gradient-weighted Class Activation Mapping (Grad- CAM), allow doctors to view which parts of an image influence a model’s prediction [4]. This literature review focuses on deep learning models for multi-label chest X-ray classification,
 dataset characteristics, and explainability methods, in an attempt to understand what is required to improve on existing ideas and possible difficulties we may encounter during development.
 
@@ -141,3 +141,7 @@ Then, we rearrange the original train and test splits for this PA-only subset. W
 whose image name is in the PA set and write these lines into train_list_pa.txt and test_list_pa.txt. As a result of this way, every image in the train and test lists is a PA image that exists in the FinalDataset_PA directory.
 
 ## 3.3.	Image Processing Scenarios
+
+### 3.3.1.	Scenario 1:
+
+
