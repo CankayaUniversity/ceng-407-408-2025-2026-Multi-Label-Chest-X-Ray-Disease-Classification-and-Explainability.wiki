@@ -344,3 +344,21 @@ Figure 18. High Level Architecture of CBAM
 CBAM is an attention module comprised of two smaller components called channel attention module and spatial attention module respectively [16]. Neither component affects the input or output sizes of the layers before and after them thus allowing for easy insertion into our model.
 
 
+
+
+
+
+
+#### 4.2.2.1.	Channel Attention Module
+The channel attention module decides what features are important for a given task. The
+                                                                                                          
+ 
+module applies average and max pooling to model the current features and passes them to an MLP. The sigmoid of the sum of the resulting features is multiplied with the current model features to update the feature map of the model [16].
+#### 4.2.2.2.	Spatial Attention Module
+The spatial attention module focuses on where important regions are on the feature maps. Similarly to the channel attention module, it applies average and max pooling across channels to generate maps that highlight where important features are. These feature maps are concatenated to make a feature map with two channels which is passed through a convolutional layer without changing its size while reducing the channel count back down to one. The sigmoid of the resulting map is multiplied with the current feature map to highlight important spatial regions [17].
+#### 4.2.2.3.	Overall Proposed Architecture
+Our model adds a CBAM module after each dense block without changing the feature map size to avoid compatibility issues with subsequent dense blocks. By adding this module after each dense block, we aim to create a model that is more capable of detecting the small differences present in X-ray images without causing an excessive processing load on devices. Due to the precise nature of diagnosing thoracic diseases from X-ray images, we aim to optimize our model’s confidence and interpretability. We are planning on using F1 and F1 macro as our metrics during development to evaluate the performance of our model.
+
+
+
+
