@@ -210,6 +210,19 @@ For each file, we will load the image in grayscale mode using PIL and convert it
 
 ### 3.3.4. Scenario 4:
 
+<table>
+  <tr>
+    <td align="center">
+      <img width="395" height="395"
+           src="https://github.com/user-attachments/assets/b677c129-ba7e-47fe-aaff-ea56fab29b10" />
+    </td>
+    <td align="center">
+      <img width="388" height="388"
+           src="https://github.com/user-attachments/assets/58764e3d-7aba-46f2-9545-cdd67bcc0988" />
+    </td>
+  </tr>
+</table>
+
 
 In this method, we plan to combine CLAHE and a Butterworth band-pass filter for preprocessing. First of all, convert each image to 8-bit grayscale and apply CLAHE to improve local contrast [10]. Then we will move to the frequency domain with a 2D FFT and apply a Butterworth band-pass filter to emphasize structural details while reducing very low and very high frequencies. This idea follows previous work on frequency-domain enhancement of chest X-rays [2].
 
