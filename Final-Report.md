@@ -547,3 +547,31 @@ Evaluating the model on the unseen test data was done using five different metri
 
 
 
+<p align = "center">
+<img width="862" height="355" alt="image" src="https://github.com/user-attachments/assets/49ef80f1-8953-4572-81d5-5ce36db23dd0" /></p>
+<p align = "center">
+Figure 25. Results of Our Model
+</p>
+
+
+
+# 6.	Flutter
+
+## 6.1.	Interface Design Architecture and User Flow
+The Flutter-based mobile application was designed as a lightweight, client-side interface whose primary purpose is to facilitate user interaction and visualization. All computationally intensive operations, including image preprocessing, model inference, and Grad-CAM generation, are handled entirely on the backend server. The mobile application is responsible solely for image acquisition, user feedback, and result presentation.
+The user interface follows a minimalist and functional design approach to ensure that it does not interrupt the workflow of healthcare personnel. The system interaction is structured into three fundamental phases.
+
+### 6.1.1.	Image Acquisition and Pre-processing
+Users can upload chest X-ray images to the system by selecting an image from the device gallery via the Image Upload module.The interface incorporates visual affordances to guide correct user interaction and prevent erroneous data submission. To clearly indicate the active input area, the upload zone is visually highlighted, ensuring that users understand where and how to submit the image. Once an image is selected, it is displayed on the screen for confirmation, allowing the user to verify the correctness of the input before initiating the analysis process.
+
+
+<table align="center">
+  <tr>
+    <td><img <img width="259" height="582" alt="image" src="https://github.com/user-attachments/assets/fa7b03bf-1920-437f-8750-9bbf84950df1" />
+    <td><img width="256" height="576" alt="image" src="https://github.com/user-attachments/assets/e29741ab-822e-49c4-a432-7f69f8ab65d7" /></td>
+  </tr>
+  <tr>
+    <td align="center"><em>   Figure 26. Initial Upload Screen with Clean UI	</em></td>
+    <td align="center"><em>         Figure 27. Image Selected State</em> </td>
+  </tr>
+</table>
