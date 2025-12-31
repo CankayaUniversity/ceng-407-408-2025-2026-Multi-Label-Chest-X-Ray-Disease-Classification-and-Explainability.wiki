@@ -404,3 +404,31 @@ The system does not lock into an overly rigid schema early, but it defines the c
 
 
 
+<p align="center">
+<img width="577" height="424" alt="image" src="https://github.com/user-attachments/assets/39dab86f-7c62-4b0a-8005-7515685d0831" />
+</p>
+<p align="center">
+Figure 21. This table shows the logical structure of our database and how we link images to their specific model predictions and preprocessing steps.
+</p>
+
+
+
+
+
+
+
+### 4.3.5.	File Storage Strategy
+We plan to keep large files such as X-ray images and Grad-CAM overlays as regular files on the storage layer rather than storing them inside the database. In MongoDB, we will store only the file path (URI). This strategy will keep the database responsive and will allow the frontend to fetch images directly using the provided links.
+
+### 4.3.6.	Inference Workflow
+When the backend receives an inference request, it will follow a consistent pipeline:
+- **1.	Input preparation:** The backend will load the selected image artifact (original or preprocessed), apply the required resizing and channel formatting expected by the model, and normalize the input according to the model configuration.
+- **2.	Model selection:** Inference will run using a specific model version (checkpoint). The backend will load the weights and maintain label ordering consistent with training [1], [4].
+- **3.	Forward pass and outputs:** The model will produce a probability value per label (multi-label setup). These probabilities will be stored as the main prediction output.
+- **4.	Decision logic (thresholding):** When needed, a threshold strategy will convert probabilities into a predicted label set, and the applied threshold strategy will be recorded to avoid later ambiguity.
+A key decision is that prediction results will not only be displayed once; they will be stored as a structured record linked to the image reference and the model version that produces them. This will enable later retrieval (e.g., showing the latest prediction for a model) without rerunning inference.
+
+### 4.3.7.	Explainability Workflow (Grad-CAM)
+We plan to integrate Grad-CAM directly into the backend so that explainability functions as a core capability rather than an external script [4]. This will help users understand which parts of the X-ray contribute to the model’s decision.
+We plan to treat Grad-CAM as a separate action because it typically requires additional computation compared to a standard prediction. The backend will generate the heatmap, save it as an image, and store the corresponding settings in the database. This will allow later inspection of how a specific model version produces a specific explanation for a given case.
+
