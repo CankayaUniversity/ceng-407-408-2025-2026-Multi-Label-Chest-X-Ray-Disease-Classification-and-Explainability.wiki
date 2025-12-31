@@ -622,3 +622,38 @@ Typography choices prioritized readability and clarity, establishing a clear vis
 In conclusion, the developed Flutter interface effectively transforms the complex deep learning pipeline operating on the backend into an accessible and interpretable user experience. By focusing exclusively on interaction design, visualization, and explainability, the mobile application serves as a prototype clinical decision-support interface suitable for research and demonstration purposes. 
 
 This design ensures that advanced AI outputs can be presented in a clear and user-friendly manner without embedding computational logic within the client-side application.
+
+
+
+
+
+
+
+
+# 7.	TİGA & Survey
+## 7.1.	Interaction and Mentorship Engagement with TİGA
+As part of the project development process, our team actively requested feedback and mentorship from industry professionals to evaluate the real-world use of our system. In this context, we conducted an on-site meeting with TİGA[1], a company operating in the field of defense and health-related technologies. During this visit, we presented our project through a structured technical presentation, outlining the problem definition, dataset characteristics, model architecture, explainability approach, and the planned end-to-end system design.
+The primary objective of this meeting was to introduce our proposed solution, request technical mentorship, and assess whether our design choices aligned with real-world expectations in medical AI applications. The presentation emphasized our focus on multi- label chest X-ray disease classification, the use of Grad-CAM for explainability, and the integration of the model into a user-facing Flutter-based interface.
+Following the presentation, we received expert feedback regarding model selection, explainability requirements, and system usability. In particular, the importance of transparent model outputs, clear visualization of attention regions, and non-intrusive clinical usage was highlighted. These discussions supported our decision to treat explainability as a core system component rather than an optional feature. Additionally, the need for a modular backend structure and a simple, platform-independent frontend was emphasized, supporting our existing design choices.
+Although the mentorship process is ongoing, this interaction played a guiding role in validating our project direction. It helped us frame the system not only as an academic deep learning model, but as a prototype that considers clinical workflow constraints, interpretability expectations, and user experience.
+## 7.2.	User Survey Study and Design-Driven System Adaptation
+To better understand potential end users’ expectations and perceptions of AI-supported medical imaging systems, we conducted a pilot survey study targeting healthcare
+professionals. The survey collected responses from participants with                                    
+ 
+diverse roles, including radiologists, medical doctors from different specialties, nurses, interns, and healthcare staff.
+Survey Structure
+The survey included questions covering:
+-	Trust level in AI-based diagnostic accuracy
+-	Perceived usefulness of explainability visuals (e.g., Grad-CAM heatmaps)
+-	Preferred usage platform (mobile vs. desktop/web)
+-	Preferred result representation (text-based, visual, or combined)
+-	Intended usage scenario in clinical or educational workflows
+#### Key Findings
+Analysis of the responses revealed several notable trends:
+-	Trust in AI systems was generally reported as low to moderate. Only a small portion of participants indicated high trust, suggesting that AI tools are currently viewed more as supportive systems rather than primary decision-makers.
+
+
+
+
+
+
