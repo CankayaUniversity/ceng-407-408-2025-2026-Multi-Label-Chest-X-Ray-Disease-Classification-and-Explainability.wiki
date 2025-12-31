@@ -652,8 +652,136 @@ The survey included questions covering:
 Analysis of the responses revealed several notable trends:
 -	Trust in AI systems was generally reported as low to moderate. Only a small portion of participants indicated high trust, suggesting that AI tools are currently viewed more as supportive systems rather than primary decision-makers.
 
+<p align="center">
+<img width="370" height="215" alt="image" src="https://github.com/user-attachments/assets/4984fc01-a611-406d-af58-aeb1505129a9" />
+</p>
+
+
+-	Explainability visuals such as Grad-CAM heatmaps were perceived as partially or highly useful by most respondents, particularly among radiologists, interns, and emergency medicine professionals. Very few participants stated that such visuals would not be useful.
+
+<p align="center">
+<img width="407" height="208" alt="image" src="https://github.com/user-attachments/assets/1177ea47-3663-4fc0-80fc-3a725a920a39" />
+</p>
+
+
+-	Platform preference showed a strong inclination toward mobile devices (phones/tablets), especially among interns, nurses, and general practitioners, while radiology specialists more frequently preferred desktop or web-based platforms.
+
+<p align="center">
+<img width="430" height="192" alt="image" src="https://github.com/user-attachments/assets/84203be3-f833-4300-bf5d-f05b75200f11" />
+</p>
+
+
+-	Result format preference was dominated by a combined presentation, where numerical probabilities are supported by visual explanations. This indicates that neither text nor visuals alone are sufficient for most users.
+
+<p align="center">
+<img width="468" height="181" alt="image" src="https://github.com/user-attachments/assets/409ec0b0-eb7b-49e1-9f80-5c0c6359b2f9" />
+</p>
+
+
+-	Regarding intended usage, the most common responses were pre-screening tool and second opinion support, followed by educational and case comparison purposes. Only a small subset stated they would not use such a system.
+
+<p align="center">
+<img width="459" height="191" alt="image" src="https://github.com/user-attachments/assets/57949298-c9e3-460f-952c-131fb3bd0ba4" />
+</p>
+
+## 7.3.	Impact on System Design
+The survey results directly influenced several design decisions in our project. Based on the preference for combined outputs, we ensured that the frontend presents both probability scores and Grad-CAM visualizations together. The strong mobile usage tendency motivated us to prioritize a Flutter-based mobile-first interface, while still maintaining compatibility with web platforms.
+Furthermore, the moderate trust levels reported by participants reinforced our emphasis on explainability and transparency. Instead of positioning the system as a diagnostic authority, we explicitly designed it as a decision-support and educational tool, aligning with how healthcare professionals indicated they would realistically use such an application.
+Overall, the survey study allowed us to align technical development with user expectations, ensuring that our system design decisions were informed not only by literature and performance metrics, but also by real user perspectives.
+
+
+# 8.	Conclusion
+The first phase of this project successfully established a functional end-to-end pipeline for multi-label chest X-ray classification. Our experimental results, using the DenseNet-121 and CBAM architecture, yielded a macro average AUC score of 0.811 and an overall accuracy of 95.2% on the NIH ChestX-ray14 dataset. The integration of Grad-CAM has proven effective in highlighting relevant pathological regions, addressing the critical requirement for explainability in medical AI.
+
+However, the results also identified key challenges that will be the focus of the upcoming semester. While the model excels at identifying negative cases, the recall for rare diseases (such as Hernia) remains low due to significant class imbalance. Additionally, mentorship feedback from TİGA and user surveys confirmed that while the Flutter-based mobile interface is highly desired, increasing user trust through further model optimization is essential. In the next stage of development (CENG 408), we aim to refine our training strategies to handle data scarcity better, explore multimodal data integration, and conduct more rigorous testing to enhance the system's clinical utility as a second-opinion tool.
 
 
 
 
+
+
+
+# 9.	References
+- [1]	Wang, X., Peng, Y., Lu, L., Lu, Z., Bagheri, M., & Summers, R. M. (2017). ChestX-Ray8: Hospital-Scale Chest X-Ray Database and Benchmarks on Weakly-Supervised Classification and Localization of Common Thorax Diseases. IEEE Conference on Computer Vision and Pattern Recognition (CVPR). https://openaccess.thecvf.com/content_cvpr_2017/papers/Wang_ChestX-ray8_Hospital-  Scale_Chest_CVPR_2017_paper.pdf
+
+
+- [2]	Rajpurkar, P., Irvin, J., Zhu, K., Yang, B., Mehta, H., Duan, T., Ding, D., Bagul, A., Langlotz, C., Shpanskaya, K., Lungren, M. P., & Ng, A. Y. (2017). CheXNet: Radiologist- level pneumonia detection on chest X-rays with deep learning. arXiv preprint arXiv:1711.05225. https://arxiv.org/abs/1711.05225
+
+
+- [3]	Rajpurkar, P., Irvin, J., Bagul, A., Ko, M., Taylor, R., Duan, T., Poplin, R., Chen, P., Jones, E., Seal, P., & Ng, A. Y. (2018). Deep learning for chest radiograph diagnosis: A retrospective comparison of the CheXNeXt algorithm to practicing radiologists. PLoS Medicine, 15(11), e1002686.
+https://journals.plos.org/plosmedicine/article/file?id=10.1371/journal.pmed.1002686&type=p rintable
+
+
+- [4]	Irvin, J., Rajpurkar, P., Ko, M., Yu, Y., Ciurea-Ilcus, S., Chute, C., Marklund, H.,
+Haghgoo, B., Ball, R., Shpanskaya, K., Seekins, J., Mong, D. A., Halabi, S. S., Wilson, M.,
+Mooney, C., Anand, V., Pursnani, D., Goyal, P., Naidoo, K., ... Ng, A. Y. (2019). CheXpert: A Large Chest Radiograph Dataset with Uncertainty Labels and Expert Comparison. AAAI Conference on Artificial Intelligence. https://arxiv.org/abs/1901.07031
+
+
+- [5]	Akmal, M. R., Bintoro, K. B., & Purboyo, W. T. (2019). Chest X-Ray Image Classification on Common Thorax Diseases using GLCM and AlexNet Deep Features. International Journal of Integrated Engineering, 11(4), 183–193. 
+
+- [6]	Taslimi, S., Taslimi, M., & Aghabozorgi, S. (2022). SwinCheX: Multi-label classification on chest X-ray images with transformers. arXiv preprint arXiv:2206.04246. https://arxiv.org/abs/2206.04246
+
+- [7]	Gao, Y., Xie, H., Chen, R., Huang, Y., Guo, Y., Zhang, Y., & Dong, F. (2025). Pneumonia Detection and Analysis Using AlexNet. Applied and Computational Engineering, 190(1), 1– 7. [https://www.researchgate.net/publication/396128636_Pneumonia_Detection_and_Analysis_](http://www.researchgate.net/publication/396128636_Pneumonia_Detection_and_Analysis_) Using_AlexNet
+
+
+- [8]	National Institutes of Health, “NIH Chest X-rays Dataset,” Kaggle, [Online].
+Available: [https://www.kaggle.com/datasets/nih-chest-xrays/data.](http://www.kaggle.com/datasets/nih-chest-xrays/data)
+
+Accessed: 9 Dec. 2025.
+
+
+- [9]	A. Giełczyk, A. Marciniak, M. Tarczewska & Z. Lutowski, “Pre-processing methods in chest X- ray image classification,” PLOS ONE, vol. 17, no. 4, e0265949, Apr. 2022.
+
+Available: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0265949
+
+Accessed: 9 Dec. 2025.
+
+
+- [10]	IEEE Xplore, “Article (document no. 10955260),” [Online].
+
+Available: https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10955260.
+
+Accessed: 9 Dec. 2025.
+
+
+- [11]	“Median Filter – an overview,” ScienceDirect Topics, Elsevier, [Online]. Available: [https://www.sciencedirect.com/topics/engineering/median-filter.](http://www.sciencedirect.com/topics/engineering/median-filter)
+Accessed: 9 Dec. 2025.
+
+- [12]	N. F. Sahib and Z. A. Hashim, “Contrast Image Enhancement by Gamma Correction,”
+Computer Engineering and Intelligent Systems, vol. 9, no. 7, 2018.
+Available:https://scispace.com/pdf/contrast-image-enhancement-by-gamma-	correction- 3upr34p2k1.pdf.
+
+Accessed: 9 Dec. 2025. 
+
+- [13]	G. Huang, Z. Liu, L. van der Maaten, and K. Q. Weinberger, “Densely Connected Convolutional Networks,” Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2017, [Online].
+Available: https://arxiv.org/abs/1608.06993 Accessed: 20 Dec. 2025.
+
+
+- [14]	S. Woo, J. Park, J.-Y. Lee, and I. S. Kweon, “CBAM: Convolutional Block Attention Module,” Proceedings of the European Conference on Computer Vision (ECCV), 2018, [Online].
+Available: https://arxiv.org/abs/1807.06521 Accessed: 20 Dec. 2025.
+
+
+- [15]	R. R. Selvaraju, M. Cogswell, A. Das, R. Vedantam, D. Parikh, and D. Batra, “Grad- CAM: Visual Explanations from Deep Networks via Gradient-Based Localization,” IEEE International Conference on Computer Vision (ICCV), 2017, [Online].
+Available: https://arxiv.org/abs/1610.02391 Accessed: 19 Dec. 2025.
+
+
+- [16]	I. E. Ihongbe et al., “Evaluating Explainable Artificial Intelligence (XAI) techniques in chest radiology imaging through a human-centered lens,” PLOS ONE, 2024.
+
+
+- [17]	J. Han et al., “BO-CLAHE enhancing neonatal chest X-ray image quality for improved lesion classification,” Scientific Reports, 2025.
+
+
+- [18]	Flutter Team. Flutter Documentation. https://docs.flutter.de/
+
+
+- [19]	Google Developers. Flutter Architectural Overview. https://docs.flutter.dev/resources/architectural-overview
+
+
+- [20]	ISO/IEC 25010:2011. Systems and software Quality Requirements and Evaluation (SQuaRE).
+
+
+- [21]	ECMA International. (2017). The JSON Data Interchange Syntax (ECMA-404).
+
+
+- [22]	Mozilla Developer Network (MDN). HTTP Overview and Status Code.
 
