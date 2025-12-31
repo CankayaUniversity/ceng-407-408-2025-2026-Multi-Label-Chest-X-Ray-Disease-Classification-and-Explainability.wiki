@@ -495,3 +495,55 @@ If no image is selected or an unsupported file is uploaded, the user will be war
 
 
 
+# 5.	Test Phase
+## 5.1.	Experimental Setup and Configuration:
+For the system validation, we conducted the training using the NIH ChestX-ray14 dataset. As detailed in our methodology, we filtered the dataset to include only Posterior-Anterior (PA) views to ensure the standardization of the dataset. The dataset was split into three subsets: 80% Training, 10% Validation, and 10% Testing. Different from the standard 224x224 input size mentioned in the initial design, we increased the input resolution to 512x512 pixels during this training phase to capture finer details in the X-ray images.
+We utilized the DenseNet-121 backbone integrated with Convolutional Block Attention Modules (CBAM). The training hyperparameters were configured as follows:
+-	**Epochs:** 30
+-	**Batch Size:** 8
+-	**Gradient Accumulation Steps:** 4
+-	**Learning Rate:** 1e-4
+-	**Decision Threshold:** 0.5
+Also, to improve the model's generalization capabilities, we applied data augmentation techniques, including random mirror (horizontal flip) and random rotation within a range of -7 to +7 degrees.
+
+
+
+## 5.2.	Training Analysis and Resource Duration:
+The model achieved a stable training process throughout the 30 epochs. This took approximately 13 minutes for one epoch in total for the training process, as well as 1.5 minutes for every validation step, making a total of 7 hours and 15 minutes for the entire training process.
+
+According to the logs, the model showed consistent convergence as the loss value decreased from 0.152 in the first epoch to 0.046 in the final epoch. Additionally, the Macro F1 score increased in the initial stages, peaking at 0.2868 during Epoch 16. As a result, the model weights from this specific epoch were saved as the "Best Model" to guarantee that the most optimal version was used for the subsequent testing phase.
+
+
+<p align = "center">
+<img width="614" height="636" alt="image" src="https://github.com/user-attachments/assets/05dc3bcb-6bfe-4301-b6e4-29fe94a121e4" />
+</p>
+<p align = "center">
+Figure 23. Results of the First 8 Epoch
+</p>
+
+
+
+
+
+## 5.3.	Literature Benchmark and Comparison:
+
+We used the results from CheXNet as a benchmark for the success of our model. Our model achieved an F1 score of 0.28 in multi-label classification. Although this result cannot be directly compared to the results of CheXNet due to binary pneumonia classification being the target of the F1 scores provided, CheXNet can still be considered a relevant comparison. The CheXNet paper has reached an F1 score of 0.44, which indicates that their model performance was better overall compared to our model. The lower F1 score our model yields is likely due to the multi-label nature of our model along with class imbalance issues, therefore this comparison needs to be considered with caution. The radiologist results provided alongside the CheXNet results are also high compared to our model. The radiologists yielded an average F1 score of 0.39. This result is also high compared to our model but needs to be considered with the same caveats as the CheXNet model. We believe a large part of our model’s low performance to be due to a lack of training optimization. Due to insufficient hardware and time constraint issues, we trained our model within our means. With better optimized training parameters and hardware, we expect our model to achieve better performance.
+
+
+
+<p align = "center">
+<img width="885" height="354" alt="image" src="https://github.com/user-attachments/assets/e611c350-315f-436b-9ea7-1739fbdc2ce2" />
+</p>
+<p align = "center">
+Figure 24. F1 Scores in the CheXNet Article
+</p>
+
+## 5.4.	Quantitative Results and Performance:
+
+Evaluating the model on the unseen test data was done using five different metrics: AUC, F1, Accuracy, Precision, and Recall. The following are the results:
+-- **Overall Performance:** The model was able to record a macro average AUC Score of 0.811, which shows that it is capable of distinguishing between classes. The average Accuracy was 95.2%, although this number is influenced by the high number of negative samples.
+-- **Class-Specific Analysis:** The highest performance was seen in Consolidation, Infiltration, and Emphysema. AUC scores of these diseases were between 0.88-0.90 and they were signifying strong feature extraction for these distinct pathologies. The classes that had low performance were Mass and Pneumothorax with an AUC of 0.65 and 0.69. This shows that while the model is effective for most classes, it faces challenges with less defined visual patterns.
+-- **The Imbalance Problem:** Despite applying data augmentation techniques like random rotation and mirroring, class imbalance remains as a challenge. Rare classes such as Hernia show high accuracy (97.5%) but extremely low Recall (0.09). This shows that the model is effective at identifying negative cases but struggles to detect positive instances. This proves that augmentation alone was insufficient to fully resolve the data scarcity for rare pathologies.
+
+
+
