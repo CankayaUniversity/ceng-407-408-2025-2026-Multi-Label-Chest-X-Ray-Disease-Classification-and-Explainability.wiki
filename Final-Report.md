@@ -575,3 +575,50 @@ Users can upload chest X-ray images to the system by selecting an image from the
     <td align="center"><em>         Figure 27. Image Selected State</em> </td>
   </tr>
 </table>
+
+
+
+### 6.1.2.	Process Feedback
+During the inference phase, the analysis is performed on the backend server. To prevent the user from perceiving the system as unresponsive during this process, real-time visual feedback mechanisms are employed within the Flutter interface.
+Circular progress indicators are displayed while the backend processes the submitted image. This visual waiting screen communicates that the analysis is ongoing and effectively minimizes the negative impact of computational latency on the user experience.
+
+
+
+
+<p align="center">
+<img width="289" height="610" alt="image" src="https://github.com/user-attachments/assets/0e7ef17e-fc1e-4493-9493-aa3334d7f3ab" />
+
+</p>
+<p align="center">
+Figure 28. Process Feedback and Analysis Screen
+</p>
+
+
+
+### 6.1.3.	Result Visualization and Decision Support
+The multi-label classification results returned by the backend are presented to the user through a structured, two-layer visualization approach, as illustrated in Figure 4.
+- **Grad-CAM Integration:**
+Grad-CAM activation maps generated on the backend are overlaid on the original X-ray image and displayed in the application interface. This visualization highlights the regions that contributed most significantly to the model’s predictions, thereby enhancing model interpretability and supporting explainable artificial intelligence (XAI) principles. The heatmap visualization is enabled by default to ensure immediate interpretability.
+- **Probability Distribution Panel:**
+In addition to visual explanations, a probability distribution panel is used to present the predicted likelihoods for each pathology. A dynamic color-coding strategy is applied to reduce the risk of overlooking critical findings. The class with the highest predicted probability (dominant class) is emphasized using red-colored indicators, while secondary predictions are displayed using neutral tones, providing a clear hierarchical risk representation.
+
+
+
+<p align="center">
+<img width="312" height="660" alt="image" src="https://github.com/user-attachments/assets/8d20759f-6be4-4d3d-878b-31a4c04c4521" />
+
+</p>
+</p>
+<p align="center">
+Figure 29. Result Screen with Heatmap & Probability Distribution
+</p>
+
+
+## 6.2.	Visual Language and Ergonomics
+The visual design of the application was guided by usability and ergonomic considerations. Medical Blue (#0288D1), a color commonly associated with trust and professionalism in healthcare-related literature, was selected as the primary accent color. Dark navy tones (#0B1021) were used for background and card components to reduce eye strain during extended usage and to ensure high contrast for radiographic imagery.
+Typography choices prioritized readability and clarity, establishing a clear visual hierarchy between numerical data, such as probability values, and textual information, including disease labels. This approach improves information scanning and reduces cognitive load for the user.
+
+## 6.3.	Conclusion
+In conclusion, the developed Flutter interface effectively transforms the complex deep learning pipeline operating on the backend into an accessible and interpretable user experience. By focusing exclusively on interaction design, visualization, and explainability, the mobile application serves as a prototype clinical decision-support interface suitable for research and demonstration purposes. 
+
+This design ensures that advanced AI outputs can be presented in a clear and user-friendly manner without embedding computational logic within the client-side application.
