@@ -359,6 +359,48 @@ The spatial attention module focuses on where important regions are on the featu
 #### 4.2.2.3.	Overall Proposed Architecture
 Our model adds a CBAM module after each dense block without changing the feature map size to avoid compatibility issues with subsequent dense blocks. By adding this module after each dense block, we aim to create a model that is more capable of detecting the small differences present in X-ray images without causing an excessive processing load on devices. Due to the precise nature of diagnosing thoracic diseases from X-ray images, we aim to optimize our model’s confidence and interpretability. We are planning on using F1 and F1 macro as our metrics during development to evaluate the performance of our model.
 
+<p align="center">
+<img width="3404" height="1644" alt="image" src="https://github.com/user-attachments/assets/1ff806b4-1c6e-48f6-a66d-1ff8407677cc" />
+</p>
+<p align="center">
+Figure 19. High Level Architecture of Our Model
+</p>
+
+### 4.2.3.	Model Explainability Using Grad-CAM
+Grad-CAM will be integrated into the model outputs to improve model interpretability. Grad-CAM will be used to visualize the areas that are relevant to the predictions our model makes by generating individual heatmaps over the original X-ray image for each possible disease class [4]. Through this technique, we aim to increase the trust of users by giving them the ability to see why the model came to a decision.
+
+
+
+<p align="center">
+<img width="841" height="417" alt="image" src="https://github.com/user-attachments/assets/ce515118-dd69-4918-9b09-12592bcd7c58" />
+</p>
+<p align="center">
+Figure 20. Original X-ray Image and The Grad-CAM Heatmap of The Same Image
+</p>
+
+
+
+
+
+
+### 4.3.2.	API Design Decisions
+The backend will be implemented as a RESTful API service. During planning, the API will focus on the endpoints required by the user—such as uploading an image or retrieving a prediction—rather than exposing internal training details. This design will keep the communication between the frontend and backend simple and clear.
+We also plan to standardize model outputs before sending them to the UI. Since the task is multi-label, the model will produce a probability value for each label [1], [4]. These raw probability scores will remain the primary stored result. A thresholding strategy will be used to convert probabilities into final predicted labels when required, and the selected threshold strategy will be stored so there is no confusion during later review.
+
+### 4.3.3.	Why MongoDB?
+The database layer will use MongoDB. This choice aligns with the structure of the generated outputs: for each inference run, the system produces a “package” that includes metadata, predictions, and links to images. This naturally fits MongoDB’s document- based storage model.
+Medical image ML pipelines change frequently during development—preprocessing steps may change, and model versions may be updated [4]. MongoDB’s flexible schema supports adding new fields or adjusting the stored structure without repeatedly redesigning strict relational tables, which supports faster iteration.
+
+
+
+### 4.3.4.	Data Stored in MongoDB
+The system does not lock into an overly rigid schema early, but it defines the core record categories required for organization and traceability:
+-	**Image Records:** Unique IDs, basic metadata, and the path to where the file is stored.
+
+-	**Preprocessing Records:** Details on which filters or methods are used for repeatability [20].
+-	**Model Records:** Version information and checkpoint locations to identify which model produces each prediction.
+-	**Prediction Records:** Multi-label probability scores and the final labels based on the threshold strategy [1], [4].
+-	**Explanation Records:** Grad-CAM settings (e.g., target layer) and links to generated heatmap files [18].
 
 
 
