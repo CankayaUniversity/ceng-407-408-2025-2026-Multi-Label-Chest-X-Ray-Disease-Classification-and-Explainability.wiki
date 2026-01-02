@@ -51,4 +51,4 @@ Assist.Prof. Dr. Abdül Kadir GÖRÜR
 - # [[Literature Review]]
 - # [[Dataset Description & Preprocessing]]
 - # [[Methodology]]
-- # [[Ceng 407 Final Report]]
+- # [[Ceng 407 Project Report]]
