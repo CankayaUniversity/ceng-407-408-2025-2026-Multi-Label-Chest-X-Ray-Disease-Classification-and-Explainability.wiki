@@ -201,3 +201,19 @@ The database schema and API definitions were designed in close coordination with
 <p align="center">
 Figure-12: Testing the POST /register endpoint on Swagger UI using user registration data.
 </p>
+
+
+
+## 3.4. Explainability Workflow (Grad-CAM)
+
+Grad-CAM is integrated directly into the backend to function as a core explainability capability rather than as an external script [12]. This allows users to better understand which regions of the X-ray contribute most to the model’s predictions.
+
+Grad-CAM is treated as a separate action due to its higher computational cost compared to standard inference. The backend generates the heatmap, saves it as an image file, and stores the associated configuration settings in the database. This enables later inspection of how a specific model version produces explanations for individual cases.
+
+<p align="center">       
+<img width="534" height="556" alt="image" src="https://github.com/user-attachments/assets/ce770363-5b04-405b-b50e-827119b74ca8" />
+</p>
+<p align="center">
+Figure-12: An example of a JSON document from our database. It shows how we store the model's probability scores and the file paths for the Grad-CAM outputs in one place.
+</p>
+
