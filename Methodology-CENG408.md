@@ -171,4 +171,10 @@ For robust data management, a cloud-based cluster has been deployed using MongoD
     -	**Analyses:** Persists inference results, multi-label probability scores, and references to Grad-CAM heatmap paths.
 -	**Access Control:** To maintain system integrity, a strict administrative policy is enforced where only the two team members responsible for the backend have "Admin" privileges on the cluster.
 
+<p align="center">
+<img width="947" height="201" alt="image" src="https://github.com/user-attachments/assets/f3156fe9-ec7f-4552-a391-6b64db455adb" />
+</p>
 
+<p align="center">
+	                   Figure-11: An example of a sample data.
+</p>
