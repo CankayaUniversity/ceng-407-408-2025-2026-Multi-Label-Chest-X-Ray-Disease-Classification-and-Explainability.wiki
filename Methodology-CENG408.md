@@ -277,9 +277,11 @@ The application ensures system robustness through comprehensive data handling an
 [1] National Institutes of Health, “NIH Chest X-rays Dataset,” Kaggle, [Online].
 Available: https://www.kaggle.com/datasets/nih-chest-xrays/data.
 Accessed: 19 Dec. 2025.
+
 [2] A. Giełczyk, A. Marciniak, M. Tarczewska & Z. Lutowski, “Pre-processing
 methods in chest X-ray image classification,” PLOS ONE, vol. 17, no. 4, e0265949, Apr.
 2022.
+
 Available: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0265949
 Accessed: 19 Dec. 2025.
 [3] IEEE Xplore, “Article (document no. 10955260),” [Online].
