@@ -178,3 +178,26 @@ For robust data management, a cloud-based cluster has been deployed using MongoD
 <p align="center">
 	                   Figure-11: An example of a sample data.
 </p>
+
+
+
+
+
+## 3.2. RESTful API Implementation with FastAPI
+The communication between the Flutter frontend and the backend is orchestrated using the FastAPI framework, which serves as the central coordinator for the machine learning pipeline.
+Performance and Validation: FastAPI was selected for its high performance and native support for asynchronous operations, critical for handling image preprocessing and model inference.
+API Endpoints: Key endpoints such as POST /register, POST /analyze, and GET /results have been implemented to handle client requests and initiate the analysis workflow.
+Data Interchange: All exchanges are standardized using JSON, ensuring platform independence and lightweight communication between the server and the Flutter interface.
+
+
+## 3.3. Frontend-Backend Collaboration
+The database schema and API definitions were designed in close coordination with the frontend team. This integration ensures that when a user uploads a chest X-ray via the Flutter interface, the backend handles the multi-step workflow—including MongoDB storage, preprocessing, and model inference—before returning a structured response to the UI.
+
+
+<p align="center">
+<img width="761" height="439" alt="image" src="https://github.com/user-attachments/assets/655a3023-bdaa-4eec-b42f-ad7e55563c4b" />
+</p>
+
+<p align="center">
+Figure-12: Testing the POST /register endpoint on Swagger UI using user registration data.
+</p>
