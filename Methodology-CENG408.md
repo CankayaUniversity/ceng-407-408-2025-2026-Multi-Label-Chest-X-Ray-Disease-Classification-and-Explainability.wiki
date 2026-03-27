@@ -79,3 +79,84 @@ Independent of the chosen preprocessing strategy, we decided to put our processe
 </p>
 
 
+
+
+
+
+
+# 2.Model Architecture And Training
+## 2.1.DenseNet-121 Backbone
+We have chosen DenseNet as the backbone of our model due to its proven success in medical image classification tasks. The dense connectivity technique used in DenseNet allows the outputs of previous layers to be utilized in all future layers within a dense block in the model, which mitigates the possible vanishing gradient issues we may encounter [6]. The pretrained ImageNet weights of DenseNet also allow for faster convergence and stable training. The segmented structure of DenseNet allows for the insertion of different modules between its dense blocks, which is perfect for our project. The dense blocks are made up of bottleneck layers with dense connectivity and make up a large part of the model. Bottleneck layers start with batch normalization and ReLU followed by a 1x1 convolutional layer, after which another batch normalization and ReLU, and end with one final 3x3 convolutional layer [6].
+
+<p align="center">
+<img width="947" height="209" alt="image" src="https://github.com/user-attachments/assets/ed8274ca-c73f-40ba-a69b-6545c6c99bf6" />
+</p>
+<p align="center">
+	          Figure-7: High Level Architecture of DenseNet-121
+</p>
+
+
+## 2.2.	Convolutional Block Attention Module (CBAM)
+CBAM is an attention module comprised of two smaller components called channel attention module and spatial attention module respectively [7]. Neither component affects the input or output sizes of the layers before and after them thus allowing for easy insertion into our model. 
+
+<p align="center">
+<img width="488" height="406" alt="image" src="https://github.com/user-attachments/assets/76c352ff-7ece-463d-b116-2562cecc5b2d" />
+</p>
+
+<p align="center">
+	          Figure-8: High Level Architecture of CBAM
+</p>
+
+## 2.2.1.	Channel Attention Module
+The channel attention module decides what features are important for a given task. The module applies average and max pooling to model the current features and passes them to an MLP. The sigmoid of the sum of the resulting features is multiplied with the current model features to update the feature map of the model [7].
+## 2.2.2.	Spatial Attention Module
+The spatial attention module focuses on where important regions are on the feature maps. Similarly to the channel attention module, it applies average and max pooling across channels to generate maps that highlight where important features are. These feature maps are concatenated to make a feature map with two channels which is passed through a convolutional layer without changing its size while reducing the channel count back down to one. The sigmoid of the resulting map is multiplied with the current feature map to highlight important spatial regions [7].  
+## 2.2.3.	Overall Proposed Architecture
+Our model adds a CBAM module after each dense block without changing the feature map size to avoid compatibility issues with subsequent dense blocks. By adding this module after each dense block, we aim to create a model that is more capable of detecting the small differences present in X-ray images without causing an excessive processing load on devices. Due to the precise nature of diagnosing thoracic diseases from X-ray images, we aim to optimize our model’s confidence and interpretability. We are planning on using F1 and F1 macro as our metrics during development to evaluate the performance of our  model.
+
+<p align="center">
+<img width="884" height="426" alt="image" src="https://github.com/user-attachments/assets/10d8810a-0be9-4401-8a7e-59b011b81a9c" />
+	               Figure-9: High Level Architecture of Our Model
+</p>
+
+## 2.3.	Model Explainability Using Grad-CAM
+Grad-CAM will be integrated into the model outputs to improve model interpretability. Grad-CAM will be used to visualize the areas that are relevant to the predictions our model makes by generating individual heatmaps over the original X-ray image for each possible disease class [8]. Through this technique, we aim to increase the trust of users by giving them the ability to see why the model came to a decision.
+
+<p align="center">
+<img width="841" height="418" alt="image" src="https://github.com/user-attachments/assets/74345e1d-27f8-4e63-9600-dd27e9069357" />
+</p>
+
+<p align="center">
+	                   Figure-10: Original X-ray Image and The Grad-CAM Heatmap of The Same Image
+</p>
+
+
+
+
+## 2.4.	Model Training and Loss Functions
+The model training was designed for the multi-label nature of the dataset and to address the class imbalance across disease categories. Since each chest X-ray image may contain multiple pathologies simultaneously, the training methods and loss functions were selected with multi-label classification in mind. 
+### 2.4.1.	Binary Cross Entropy with Logits Loss (BCEWithLogitLoss)
+
+We used Binary Cross Entropy with Logits Loss as our initial baseline for our model. This loss function combines a sigmoid activation with binary cross entropy in a single equation and is widely used for multi-label classification tasks.
+
+However, BCEWithLogitsLoss does not provide a way to get around the sample imbalance issue of our dataset. For the NIH ChestX-ray14 dataset, this can lead to the model performing much worse on rare disease classes.
+
+
+### 2.4.2.	Asymmetric Loss (ASL)
+
+To overcome the class imbalance limitations of our baseline, we implemented Asymmetric Loss (ASL) as an alternative. ASL is specifically designed for imbalanced multi-label classification and can internally reduce the dominance of prevalent classes and allow for the model to learn less common ones.
+
+The loss function applies asymmetric focusing to positive and negative samples, allowing the model to assign less importance to negative examples while emphasizing harder and more informative samples.
+
+By emphasizing difficult examples and decreasing the weight of weighting common negatives, ASL improves the model’s ability to detect subtle and rare thoracic diseases.
+
+
+
+### 2.4.3.	Training Configuration And Hyperparameters
+	Transfer learning was used by initializing the DenseNet-121 backbone with pretrained ImageNet weights. The model was trained using the Adam optimizer with a learning rate of 1e-4. 
+	Input image resolution was only lowered from 1024x1024 to 512×512 to preserve details that are important for detecting thoracic diseases. A batch size of 8 was used due to the large size of our dataset and the high resolution of our images.
+	Model performance was evaluated using F1 score and macro F1 score metrics, which provide a more accurate assessment in multi-label classification tasks.
+
+
+
+
