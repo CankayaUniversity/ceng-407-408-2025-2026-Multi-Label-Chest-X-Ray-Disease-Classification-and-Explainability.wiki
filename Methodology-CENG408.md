@@ -233,6 +233,18 @@ The application implements a secure entry point through LoginActivity and Regist
 -	Additionally, once a user is approved and successfully logs in, authentication tokens are used to maintain secure communication between the frontend and backend. These tokens are included in API requests to ensure that only authenticated users can access protected resources.
 
 
+<table>
+  <tr>
+    <td align="center">
+      <img width="395" height="395"
+           <img width="344" height="696" alt="image" src="https://github.com/user-attachments/assets/c7bb0505-9d07-483e-9890-0fdcf7a1bbb5" />
+    </td>
+    <td align="center">
+      <img width="388" height="388"
+           <img width="347" height="696" alt="image" src="https://github.com/user-attachments/assets/035b5e65-3e50-40ad-af43-b64bb159a75e" />
+    </td>
+  </tr>
+</table>
 
 
 
