@@ -245,6 +245,32 @@ The application implements a secure entry point through LoginActivity and Regist
     </td>
   </tr>
 </table>
+<p align="center">
+Figure -14/15:  User Registration And Login Interfaces
+</p>
+
+
+
+## 4.3.	Doctor Dashboard and Patient Management
+The MainActivity serves as the central hub for clinicians. This dashboard is designed to facilitate a streamlined diagnostic workflow adhering to software quality requirements for medical systems [15]:
+-	**History Retrieval:** Doctors can access a list of past analyses and patient diagnostic history stored in the MongoDB "Patients" and "Analyses" collections.
+-	**Image Selection:** The flow allows users to select a chest X-ray image from the device gallery or capture a new one via the camera.
+-	**Pre-Analysis Confirmation:** Once selected, the image is displayed on-screen for the user to confirm the correct orientation and quality before initiating the backend request.
+
+
+
+
+## 4.4.	Analysis Workflow and Result Visualization
+When the analysis is triggered, the frontend manages the data transmission and result presentation:
+-	**Asynchronous Communication:** The selected image is sent to the FastAPI backend via multipart/form-data requests. A loading indicator is displayed to inform the user that the deep learning model (DenseNet-121 + CBAM) is processing the data.
+-	**Probability Mapping:** The system receives a JSON response containing multi-label probability scores for the 14 thoracic conditions. These results are mapped to internal data structures and displayed alongside their confidence values.
+-	**Grad-CAM Integration:** For model explainability, the application retrieves Grad-CAM heatmaps[8,10] generated on the backend. These visual explanations highlight the specific lung regions that influenced the model's prediction, fostering clinical trust.
+
+## 4.5.	API Communication and Error Handling
+The application ensures system robustness through comprehensive data handling and feedback mechanisms:
+-	**JSON Standardization:** All prediction results and metadata are transferred in standardized JSON format (ECMA-404) [16] to maintain platform independence.
+-	**Input Validation:** The frontend warns users if no image is selected or if an unsupported file type is detected before the request is sent.
+-	**Network Resilience:** In the event of network failures or server-side errors, the application displays meaningful HTTP status-based error messages [17] and provides a "retry" mechanism to maintain the clinical workflow.
 
 
 
