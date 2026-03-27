@@ -166,9 +166,9 @@ In this phase of the project, the architectural decisions made during CENG 407 h
 For robust data management, a cloud-based cluster has been deployed using MongoDB Atlas, aligning with our strategy for handling flexible schema requirements.
 -	**Database Structure:** A dedicated database named "Ceng408" has been initialized within the cluster to manage project-specific data.
 -	**Collection Organization:** To ensure traceability, data is organized into three primary collections:
- -	**Doctors:** Stores authentication details and profile information, including fields like full_name, email, and role.
- -	**Patients:** Manages patient demographics and links to their diagnostic history.
- -	**Analyses:** Persists inference results, multi-label probability scores, and references to Grad-CAM heatmap paths.
+  -	**Doctors:** Stores authentication details and profile information, including fields like full_name, email, and role.
+  -	**Patients:** Manages patient demographics and links to their diagnostic history.
+  -	**Analyses:** Persists inference results, multi-label probability scores, and references to Grad-CAM heatmap paths.
 -	**Access Control:** To maintain system integrity, a strict administrative policy is enforced where only the two team members responsible for the backend have "Admin" privileges on the cluster.
 
 
