@@ -33,5 +33,37 @@ These are the processing methods we are planning to implement after reaching a s
 
 
 
+<p align="center">
+<img width="689" height="310" alt="image" src="https://github.com/user-attachments/assets/1d5b9d5d-9c41-4775-82f9-a3364a7f0114" />
+</p>
+<p align="center">
+	Figure-2: Intensity Enhancement
+</p>
+
+
+<p align="center">
+<img width="693" height="314" alt="image" src="https://github.com/user-attachments/assets/bcc9ddfc-b515-4429-8758-18bf7e156c4c" />
+</p>
+<p align="center">
+	Figure-3: Noise Reduction
+</p>
+
+<p align="center">
+<img width="645" height="298" alt="image" src="https://github.com/user-attachments/assets/5fad0b38-bc72-4346-8400-eff6eae19097" />
+</p>
+
+<p align="center">
+	Figure-4: Bone Suppression
+</p>
+
+
+<p align="center">
+<img width="640" height="283" alt="image" src="https://github.com/user-attachments/assets/0bdb5973-9803-486f-9591-d5d5c8ebd88a" />
+</p>
+
+<p align="center">
+	Figure-5: Frequency Domain Filtering
+</p>
+
 
 
