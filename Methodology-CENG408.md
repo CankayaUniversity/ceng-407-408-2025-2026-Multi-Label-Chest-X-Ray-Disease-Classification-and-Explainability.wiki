@@ -219,3 +219,21 @@ The explainability component using Grad-CAM has been integrated directly into th
 Figure -13: An example of a JSON document from our database. It shows how we store the model's probability scores and the file paths for the Grad-CAM outputs in one place.
 </p>
 
+# 4.	Frontend 
+## 4.1.	Frontend Interaction and User Interface Design
+The frontend of the ChestXplain system is developed as a native Android application using Kotlin and XML-based layout architectures. The user interface is designed to provide professional and intuitive experience for clinicians, prioritizing clarity in medical data visualization. While initial planning considered a Flutter-based client[13,14], the current implementation leverages native Android components to ensure high performance and seamless integration with the mobile operating system's hardware, such as the camera for X-ray capture.
+
+## 4.2.	Secure Authentication and User Management
+The application implements a secure entry point through LoginActivity and RegisterActivity modules.
+-	**Registration (RegisterActivity):** New users can create accounts by providing their full name, email, and password. The system performs client-side validation, ensuring all fields are populated and that the password meets a minimum length of 6 characters. To enhance user experience, the registration button includes scale-based click animations for tactile feedback.
+-	**Login (LoginActivity):** Existing medical staff can authenticate using their credentials. The interface features "link-style" navigation managed via native UI flags.
+-	To ensure that only authorized medical professionals can use the system, an admin approval mechanism is implemented. When a new user submits a registration request, a notification is sent to the administrator. The administrator reviews the request and decides whether the user is a verified medical professional.
+-	Based on this evaluation, the administrator can either approve or reject the registration request. Only approved users are stored as active users in the system and are allowed to access the application features.
+-	This approach prevents unauthorized individuals from accessing sensitive medical functionalities and ensures that the system is restricted to verified doctors. 
+-	Additionally, once a user is approved and successfully logs in, authentication tokens are used to maintain secure communication between the frontend and backend. These tokens are included in API requests to ensure that only authenticated users can access protected resources.
+
+
+
+
+
+
