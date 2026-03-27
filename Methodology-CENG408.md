@@ -284,36 +284,51 @@ methods in chest X-ray image classification,” PLOS ONE, vol. 17, no. 4, e02659
 
 Available: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0265949
 Accessed: 19 Dec. 2025.
+
 [3] IEEE Xplore, “Article (document no. 10955260),” [Online].
 Available: https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10955260.
 Accessed: 19 Dec. 2025.
+
 [4] “Median Filter – an overview,” ScienceDirect Topics, Elsevier, [Online].
 Available: https://www.sciencedirect.com/topics/engineering/median-filter.
 Accessed: 19 Dec. 2025.
+
 [5] N. F. Sahib and Z. A. Hashim, “Contrast Image Enhancement by Gamma
 Correction,” Computer Engineering and Intelligent Systems, vol. 9, no. 7, 2018.
 Available: https://scispace.com/pdf/contrast-image-enhancement-by-gamma-
 correction-3upr34p2k1.pdf.
 Accessed: 19 Dec. 2025.
+
 [6] G. Huang, Z. Liu, L. van der Maaten, and K. Q. Weinberger, “Densely Connected Convolutional Networks,” Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2017, [Online].
 Available: https://arxiv.org/abs/1608.06993
 Accessed: 20 Dec. 2025.
+
 [7] S. Woo, J. Park, J.-Y. Lee, and I. S. Kweon, “CBAM: Convolutional Block Attention Module,” Proceedings of the European Conference on Computer Vision (ECCV), 2018, [Online].
 Available: https://arxiv.org/abs/1807.06521
 Accessed: 20 Dec. 2025.
+
 [8] R. R. Selvaraju, M. Cogswell, A. Das, R. Vedantam, D. Parikh, and D. Batra, “Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization,” IEEE International Conference on Computer Vision (ICCV), 2017, [Online].
 Available: https://arxiv.org/abs/1610.02391
 Accessed: 19 Dec. 2025.
+
 [9] X. Wang et al., “ChestX-ray8: Hospital-scale chest X-ray database and benchmarks on weakly-supervised classification and localization of common thorax diseases,” CVPR, 2017.
+
 [10] I. E. Ihongbe et al., “Evaluating Explainable Artificial Intelligence (XAI) techniques in chest radiology imaging through a human-centered lens,” PLOS ONE, 2024. 
+
 [11] J. Irvin et al., “CheXpert: A Large Chest Radiograph Dataset with Uncertainty Labels and Expert Comparison,” AAAI, 2019.
 
 [12] J. Han et al., “BO-CLAHE enhancing neonatal chest X-ray image quality for improved lesion classification,” Scientific Reports, 2025.
+
 [13] Flutter Team. Flutter Documentation. 
 https://docs.flutter.dev/
+
 [14] Google Developers. Flutter Architectural Overview.
+
 https://docs.flutter.dev/resources/architectural-overview
+
 [15] ISO/IEC 25010:2011. Systems and software Quality Requirements and Evaluation (SQuaRE).
+
 [16] ECMA International. (2017). The JSON Data Interchange Syntax (ECMA-404).
+
 [17] Mozilla Developer Network (MDN). HTTP Overview and Status Codes.
 
