@@ -12,3 +12,26 @@ Before starting the training process, we decided to filter the dataset based on 
 <p align="center">
 Figure-1: Dataset Analysis and Filtering Workflow Diagram
 </p>
+
+## 1.3.	Preprocessing Pipelines
+	Since unprocessed X-ray images generally contain noise or varying lighting conditions, we designed four different preprocessing scenarios to improve the model's performance.
+### 1.3.1.	Preprocessing Methods That Have Been Implemented
+
+These are the processing methods we have already implemented to see their effects on the results of our model training and to see whether or not they are suitable for the full application.
+
+-	**Intensity Enhancement:** In the first scenario, we focused on improving contrast. We applied Gamma Correction and Contrast Limited Adaptive Histogram Equalization (CLAHE) to make the details of lungs more visible. We also added an unsharp mask to make clear the edges [3],[5]. This method ultimately proved slightly less effective than simply using the images as they were found in the dataset and was discarded.
+
+### 1.3.2.	Preprocessing Methods That Will Be Implemented
+
+These are the processing methods we are planning to implement after reaching a sufficient stage of development, where we can focus on minor improvements. We have applied these methods on a smaller scale to a limited number of images; however, we have not retrained the model or processed the full dataset using them.
+
+-	**Noise Reduction:** In the second scenario, we decided to reduce noise. We used a median filter to make the image smoother while preserving edges. Also, by CLAHE and a sharpening kernel, we highlighted the desired structures [3],[4].
+
+-	**Bone Suppression:** We experimented with a bone suppression technique to prevent the ribs from hiding lung abnormalities. We achieved this by subtracting a blurred version of the image from the original. That caused reducing the brightness of the bone structures and made the soft tissue clearer [3].
+
+-	**Frequency Domain Filtering:** Finally, we tested a method combining CLAHE with a Butterworth band-pass filter. This allowed us to emphasize specific structural details in the frequency domain while removing high-frequency noise [2],[3].
+
+
+
+
+
