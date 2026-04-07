@@ -127,9 +127,9 @@ Comparing Model 2 against the BCE Baseline shows that changing the architecture 
 1.	**Breaking the Accuracy Paradox:** The most important change is the decrease in Average Accuracy from 95.22% (Model 1) to 91.76% (Model 2). In this project, this drop is actually a major success. It proves that the ASL implementation stopped the model from simply predicting negative to fake a high accuracy. The model is now making real disease predictions, which is shown by the significant jump in the Macro F1 score from 0.2736 to 0.3458.
 
 2.	**Massive Gains in Rare Pathologies:** The power of ASL’s hard-negative mining is most visible in the rarest and most difficult diseases:
---	**Hernia:** F1 score rose from a very low 0.1443 (Baseline) to an impressive 0.5128.
---	**Pneumothorax:** Experienced a massive leap from 0.0312 to 0.4875.
---	**Effusion:** Improved drastically from 0.1053 to 0.5448. These leaps confirm that ignoring the gradients of easy negatives successfully allowed the network's attention layers (CBAM) to extract the faint visual signatures of severe, rare diseases.
+-  **Hernia:** F1 score rose from a very low 0.1443 (Baseline) to an impressive 0.5128.
+-  **Pneumothorax:** Experienced a massive leap from 0.0312 to 0.4875.
+-  **Effusion:** Improved drastically from 0.1053 to 0.5448. These leaps confirm that ignoring the gradients of easy negatives successfully allowed the network's attention layers (CBAM) to extract the faint visual signatures of severe, rare diseases.
 
 
 
