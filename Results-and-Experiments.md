@@ -97,3 +97,39 @@ The training logs showed a much healthier learning curve compared to the baselin
 | Metric     | Value   |
 |------------|--------|
 | Macro F1   | 0.3321 |
+
+
+### Testing Phase and Performance Evaluation:
+The optimal weights were applied to the unseen 10% Test set. The resulting metrics showed a dramatic shift in how the model makes predictions. This change effectively destroyed the accuracy illusion that was seen in Model 1.
+
+| Disease               | AUC Score | F1 Score | Accuracy |
+|-----------------------|-----------|----------|----------|
+| Atelectasis           | 0.8360    | 0.4223   | 0.8598   |
+| Cardiomegaly          | 0.9108    | 0.3646   | 0.9648   |
+| Consolidation         | 0.7469    | 0.1973   | 0.9649   |
+| Edema                 | 0.7446    | 0.1154   | 0.9932   |
+| Effusion              | 0.9009    | 0.5448   | 0.8768   |
+| Emphysema             | 0.9051    | 0.5272   | 0.9755   |
+| Fibrosis              | 0.7782    | 0.2159   | 0.9633   |
+| Hernia                | 0.8492    | 0.5128   | 0.9972   |
+| Infiltration          | 0.6975    | 0.3283   | 0.5690   |
+| Mass                  | 0.8797    | 0.4374   | 0.9266   |
+| Nodule                | 0.7807    | 0.3790   | 0.9070   |
+| Pleural_Thickening    | 0.8013    | 0.2649   | 0.9340   |
+| Pneumonia             | 0.7176    | 0.0444   | 0.9872   |
+| Pneumothorax          | 0.9043    | 0.4875   | 0.9269   |
+| **AVERAGE (MACRO)**   | **0.8181**| **0.3458**| **0.9176**|
+
+
+### In-Depth Analysis and Comparative Findings:
+Comparing Model 2 against the BCE Baseline shows that changing the architecture is a crucial step for the model to evaluate the X-Ray images.
+
+1.	**Breaking the Accuracy Paradox:** The most important change is the decrease in Average Accuracy from 95.22% (Model 1) to 91.76% (Model 2). In this project, this drop is actually a major success. It proves that the ASL implementation stopped the model from simply predicting negative to fake a high accuracy. The model is now making real disease predictions, which is shown by the significant jump in the Macro F1 score from 0.2736 to 0.3458.
+
+2.	**Massive Gains in Rare Pathologies:** The power of ASL’s hard-negative mining is most visible in the rarest and most difficult diseases:
+--	**Hernia:** F1 score rose from a very low 0.1443 (Baseline) to an impressive 0.5128.
+--	**Pneumothorax:** Experienced a massive leap from 0.0312 to 0.4875.
+--	**Effusion:** Improved drastically from 0.1053 to 0.5448. These leaps confirm that ignoring the gradients of easy negatives successfully allowed the network's attention layers (CBAM) to extract the faint visual signatures of severe, rare diseases.
+
+
+
