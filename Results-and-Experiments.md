@@ -458,3 +458,16 @@ This comparative analysis serves as the final validation of the project's engine
 | Pneumothorax        | 50.30% | 0.55      | Negative |              |
 
 ---
+
+
+
+
+## Conclusion of Experimental Results
+The comparative analysis across all model iterations leads to the following conclusions: 
+-	**Model 1 (BCE) Limitation:** While providing high confidence in easy cases, this model failed to detect subtle pathologies. It often produced scores below 15% for confirmed ground truth labels. This makes it unreliable for complex diagnosis..
+-	**The Power of ASL (Models 2 & 4):** Shifting to Asymmetric Loss boosted probability scores for rare diseases into the 45% - 65% range. This improvement made these conditions visible to the network.
+-	**Preprocessing Trade-off (Model 3):** Enhancements like CLAHE and Gamma Correction provided better visual contrast but introduced noise. This noise occasionally lowered the precision of the automated classifier, showing that raw images are more reliable for this architecture.
+-	**The Final Breakthrough (Model 4):** Model 4 emerged as the most reliable diagnostic tool. By utilizing Class-Specific Thresholds, such as 0.35 for Pneumonia, it correctly identified True Positive cases that all other models dismissed as Negative due to the rigid 0.50 threshold.
+
+**Final Verdict:** Model 4 successfully bridges the gap between raw algorithmic output and reliable clinical decision support. By combining Asymmetric Loss with optimized thresholds, it achieves the highest Macro F1 score and the best overall diagnostic accuracy in the project.
+
