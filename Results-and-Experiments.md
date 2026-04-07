@@ -322,8 +322,40 @@ This comparative analysis serves as the final validation of the project's engine
 | Pneumonia      | 0.20%  | 0.50      | Negative |              |
 | Atelectasis    | 0.11%  | 0.50      | Negative |              |
 
+---
 
+### Model 2 (ASL + Raw Images)
 
+| Pathology           | Score   | Threshold | Status   | Note         |
+|--------------------|--------|-----------|---------|--------------|
+| Infiltration        | 49.28% | 0.50      | Negative | Ground Truth |
+| Pleural_Thickening  | 21.98% | 0.50      | Negative |              |
+| Nodule              | 21.26% | 0.50      | Negative |              |
+| Pneumothorax        | 20.08% | 0.50      | Negative |              |
+| Fibrosis            | 19.56% | 0.50      | Negative |              |
 
+---
+
+### Model 3 (ASL + Image Processing)
+
+| Pathology           | Score   | Threshold | Status   | Note         |
+|--------------------|--------|-----------|---------|--------------|
+| Infiltration        | 52.89% | 0.50      | POSITIVE | Ground Truth |
+| Consolidation       | 31.84% | 0.50      | Negative |              |
+| Nodule              | 27.97% | 0.50      | Negative |              |
+| Pneumonia           | 25.24% | 0.50      | Negative |              |
+| Mass                | 24.90% | 0.50      | Negative |              |
+
+---
+
+### Model 4 (ASL + Class-Specific Thresholds)
+
+| Pathology           | Score   | Threshold | Status   | Note         |
+|--------------------|--------|-----------|---------|--------------|
+| Infiltration        | 58.18% | 0.50      | POSITIVE | Ground Truth |
+| Nodule              | 31.16% | 0.55      | Negative |              |
+| Mass                | 27.67% | 0.65      | Negative |              |
+| Effusion            | 23.80% | 0.55      | Negative |              |
+| Consolidation       | 23.47% | 0.50      | Negative |              |
 
 
