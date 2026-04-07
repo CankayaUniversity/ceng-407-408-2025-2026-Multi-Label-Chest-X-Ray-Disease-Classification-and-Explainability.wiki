@@ -133,3 +133,8 @@ Comparing Model 2 against the BCE Baseline shows that changing the architecture 
 
 
 
+3.	**The Remaining Bottleneck:** Despite the progress, some classes like Pneumonia still have low scores (F1: 0.0444). Although ASL increased the probability scores for sick patients, the code still uses a rigid 0.5 boundary to make decisions:
+
+preds = (torch.sigmoid(outputs) > 0.5).float() 
+
+Because diseases like Pneumonia are very hard to see on a 2D X-ray, their probability scores often stay below 0.5. As a result, the fixed threshold labels them as negative and that causes a wrong evaluation.
