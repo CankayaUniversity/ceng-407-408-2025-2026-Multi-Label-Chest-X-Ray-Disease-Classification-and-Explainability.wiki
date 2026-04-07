@@ -89,3 +89,11 @@ The model retained the core DenseNet-121 + CBAM backbone and 512x512 input resol
 - **Decision Mechanism:** The threshold remained at 0.5 to compare with Model 1.  
 
 Just like the baseline model, this version was trained with continuous monitoring of Training/Validation metrics to find the best possible checkpoint.
+
+
+### Training and Validation Phase:
+The training logs showed a much healthier learning curve compared to the baseline model. Instead of reaching a limit by simply predicting zeros(negative), the model steadily improved its ability to extract features. By Epoch 15, the model reached its highest validation score. After this point, the validation loss began to stabilize. It shows that the model had reached its maximum learning potential for this configuration.
+
+| Metric     | Value   |
+|------------|--------|
+| Macro F1   | 0.3321 |
