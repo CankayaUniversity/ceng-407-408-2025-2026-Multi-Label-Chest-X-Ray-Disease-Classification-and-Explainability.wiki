@@ -14,6 +14,7 @@ DenseNet-121 was chosen for its proven success in medical image classification. 
 CBAM is an attention mechanism that refines feature maps along both channel and spatial dimensions.
 -	**Channel Attention:** Determines which features are important by applying average and max pooling across the spatial dimensions, passing the results through a small MLP, and multiplying the resulting attention map with the original features.
 -	**Spatial Attention:** Identifies important regions within the feature map by applying pooling across channels, concatenating the results, passing them through a convolution, and multiplying the resulting map with the original features.
+
 By adding CBAM after each dense block, the models focus on important regions of the chest X-ray. This helps the model detect rare thoracic illnesses that might be missed by standard convolutional layers.
 
 
