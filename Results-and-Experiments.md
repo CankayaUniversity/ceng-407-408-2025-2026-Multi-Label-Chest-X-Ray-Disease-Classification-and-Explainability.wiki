@@ -63,3 +63,20 @@ The trained model was then evaluated on the unseen 10% Test set to assess its ge
 | Pneumonia             | 0.7819    | 0.1567   | 0.9600   |
 | Pneumothorax          | 0.6925    | 0.0312   | 0.9908   |
 | **AVERAGE (MACRO)**   | **0.8111**| **0.2736**| **0.9522**|
+
+
+
+
+
+### In-Depth Analysis and Findings:
+A deeper analysis of the results reveals three basic limitations of the baseline approach:
+
+1. **The Accuracy Paradox:** The model has a very high accuracy (95.22%), but the Macro F1 score is very low (0.2736). This happens because of class imbalance. The model stays accurate just by saying "Healthy" for almost every case. For example, in Pneumothorax, the accuracy is 99.08%, but the model’s real ability to find the disease (F1 Score) is almost zero (0.0312).
+
+2. **The Fixed Threshold Problem:** The model uses a fixed 0.5 limit to decide if a disease exists. However, for rare diseases, the model only gives a probability between 0.10 and 0.30. Because 0.5 is too high, the model ignores these signals and misses many sick patients.
+
+3. **Loss Function (BCE) Problem:** The standard BCE loss treats healthy samples and rare disease samples the same way. Since there are millions of "healthy" pixels, the model focuses on them and ignores the small, important details of rare diseases.
+
+Conclusion for Model 1: The results prove that a fixed threshold and classical BCE loss are not suitable for medical diagnosis on imbalanced data. To overcome this bottleneck and improve diagnostic reliability, a strategic shift toward an Asymmetric Loss (ASL) architecture is required to force the network to focus on hard-to-detect, rare pathologies.
+
+
