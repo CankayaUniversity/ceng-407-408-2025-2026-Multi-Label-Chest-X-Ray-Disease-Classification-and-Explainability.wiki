@@ -303,7 +303,7 @@ This comparative analysis serves as the final validation of the project's engine
 
 
 
-
+---
 
 
 
@@ -322,7 +322,6 @@ This comparative analysis serves as the final validation of the project's engine
 | Pneumonia      | 0.20%  | 0.50      | Negative |              |
 | Atelectasis    | 0.11%  | 0.50      | Negative |              |
 
----
 
 ### Model 2 (ASL + Raw Images)
 
@@ -334,7 +333,6 @@ This comparative analysis serves as the final validation of the project's engine
 | Pneumothorax        | 20.08% | 0.50      | Negative |              |
 | Fibrosis            | 19.56% | 0.50      | Negative |              |
 
----
 
 ### Model 3 (ASL + Image Processing)
 
@@ -345,8 +343,6 @@ This comparative analysis serves as the final validation of the project's engine
 | Nodule              | 27.97% | 0.50      | Negative |              |
 | Pneumonia           | 25.24% | 0.50      | Negative |              |
 | Mass                | 24.90% | 0.50      | Negative |              |
-
----
 
 ### Model 4 (ASL + Class-Specific Thresholds)
 
@@ -359,3 +355,106 @@ This comparative analysis serves as the final validation of the project's engine
 | Consolidation       | 23.47% | 0.50      | Negative |              |
 
 
+---
+
+
+<img width="710" height="736" alt="image" src="https://github.com/user-attachments/assets/e9bc10da-b758-4030-aa10-2f33cc5d2628" />
+
+
+### Model 1 (BCE Baseline)
+
+| Pathology           | Score   | Threshold | Status   | Note         |
+|--------------------|--------|-----------|---------|--------------|
+| Consolidation       | 55.21% | 0.50      | POSITIVE |              |
+| Infiltration        | 28.69% | 0.50      | Negative | Ground Truth |
+| Pleural_Thickening  | 15.57% | 0.50      | Negative |              |
+| Atelectasis         | 15.30% | 0.50      | Negative |              |
+| Pneumonia           | 6.05%  | 0.50      | Negative | Ground Truth |
+
+
+### Model 2 (ASL + Raw Images)
+
+| Pathology           | Score   | Threshold | Status   | Note         |
+|--------------------|--------|-----------|---------|--------------|
+| Infiltration        | 79.87% | 0.50      | POSITIVE | Ground Truth |
+| Mass                | 49.83% | 0.50      | Negative |              |
+| Consolidation       | 49.20% | 0.50      | Negative |              |
+| Pneumothorax        | 48.54% | 0.50      | Negative |              |
+| Fibrosis            | 44.94% | 0.50      | Negative |              |
+
+
+
+### Model 3 (ASL + Image Processing)
+
+| Pathology           | Score   | Threshold | Status   | Note         |
+|--------------------|--------|-----------|---------|--------------|
+| Infiltration        | 54.96% | 0.50      | POSITIVE | Ground Truth |
+| Consolidation       | 43.97% | 0.50      | Negative |              |
+| Pneumonia           | 42.16% | 0.50      | Negative | Ground Truth |
+| Fibrosis            | 39.28% | 0.50      | Negative |              |
+| Pleural_Thickening  | 37.92% | 0.50      | Negative |              |
+
+
+### Model 4 (ASL + Class-Specific Thresholds)
+
+| Pathology           | Score   | Threshold | Status   | Note         |
+|--------------------|--------|-----------|---------|--------------|
+| Infiltration        | 72.73% | 0.50      | POSITIVE | Ground Truth |
+| Consolidation       | 60.25% | 0.50      | POSITIVE |              |
+| Fibrosis            | 51.80% | 0.50      | POSITIVE |              |
+| Pneumonia           | 43.39% | 0.35      | POSITIVE | Ground Truth |
+| Pleural_Thickening  | 40.15% | 0.55      | Negative |              |
+
+
+---
+
+
+<img width="722" height="748" alt="image" src="https://github.com/user-attachments/assets/f6c64eff-c74d-41d7-a9c1-b597e968f4fc" />
+
+
+### Model 1 (BCE Baseline)
+
+| Pathology           | Score   | Threshold | Status   | Note         |
+|--------------------|--------|-----------|---------|--------------|
+| Fibrosis            | 34.43% | 0.50      | Negative | Ground Truth |
+| Effusion            | 24.12% | 0.50      | Negative | Ground Truth |
+| Infiltration        | 16.52% | 0.50      | Negative |              |
+| Pleural_Thickening  | 6.04%  | 0.50      | Negative |              |
+| Consolidation       | 3.27%  | 0.50      | Negative |              |
+
+
+
+### Model 2 (ASL + Raw Images)
+
+| Pathology           | Score   | Threshold | Status   | Note         |
+|--------------------|--------|-----------|---------|--------------|
+| Infiltration        | 57.87% | 0.50      | POSITIVE |              |
+| Effusion            | 56.34% | 0.50      | POSITIVE | Ground Truth |
+| Pleural_Thickening  | 48.28% | 0.50      | Negative |              |
+| Pneumothorax        | 46.04% | 0.50      | Negative |              |
+| Fibrosis            | 45.02% | 0.50      | Negative | Ground Truth |
+
+
+
+### Model 3 (ASL + Image Processing)
+
+| Pathology           | Score   | Threshold | Status   | Note         |
+|--------------------|--------|-----------|---------|--------------|
+| Emphysema           | 54.68% | 0.50      | POSITIVE |              |
+| Fibrosis            | 53.55% | 0.50      | POSITIVE | Ground Truth |
+| Pleural_Thickening  | 48.58% | 0.50      | Negative |              |
+| Infiltration        | 47.37% | 0.50      | Negative |              |
+| Effusion            | 42.17% | 0.50      | Negative | Ground Truth |
+
+
+### Model 4 (ASL + Class-Specific Thresholds)
+
+| Pathology           | Score   | Threshold | Status   | Note         |
+|--------------------|--------|-----------|---------|--------------|
+| Pleural_Thickening  | 62.46% | 0.55      | POSITIVE |              |
+| Effusion            | 61.63% | 0.55      | POSITIVE | Ground Truth |
+| Fibrosis            | 55.73% | 0.50      | POSITIVE | Ground Truth |
+| Infiltration        | 54.20% | 0.50      | POSITIVE |              |
+| Pneumothorax        | 50.30% | 0.55      | Negative |              |
+
+---
