@@ -18,3 +18,16 @@ CBAM is an attention mechanism that refines feature maps along both channel and 
 By adding CBAM after each dense block, the models focus on important regions of the chest X-ray. This helps the model detect rare thoracic illnesses that might be missed by standard convolutional layers.
 
 
+**Model 1: Baseline BCEWithLogitsLoss:**
+At the beginning of the project, a baseline model was created utilizing the BCEWithLogitsLoss function. It is considered the industry standard for multi-label medical image classification. The main objective of this model was to understand the distribution of the dataset and set a benchmark for future improvements.
+
+The baseline model was trained using the following core hyperparameters and configurations:
+
+- **Backbone Architecture:** DenseNet-121 integrated with CBAM (Convolutional Block Attention Module)
+- **Input Resolution:** 512×512 (Standardized and Raw Images)
+- **Optimization:** Adam Optimizer, Learning Rate (LR) = 1e-4, Batch Size = 8
+- **Decision Mechanism:** Sigmoid activation followed by a fixed threshold of 0.5 for all classes
+
+The dataset was splitted into 80% Training, 10% Validation, and 10% Testing. The training pipeline was structured so that the validation set was evaluated at the end of every training epoch. This allowed for continious monitoring of the model's learning curve. Also it gave an opportunity for early detection of overfitting.
+
+
