@@ -53,7 +53,7 @@ Assist.Prof. Dr. Abdül Kadir GÖRÜR
 # Wiki Contents
 
 - # [[Methodology CENG408]]
-- # [[Results]]
+- # [[[Results and Experiments]]]
 
 - # [[Literature Review]]
 - # [[Dataset Description & Preprocessing]]
