@@ -41,6 +41,9 @@ Assist.Prof. Dr. Abdül Kadir GÖRÜR
 
 - ## [Methodology CENG408](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Multi-Label-Chest-X-Ray-Disease-Classification-and-Explainability/raw/main/documents/Methodology%20408.pdf)
 
+- ## [Results and Experiments]
+
+
 - ## [Literature Review](https://raw.githubusercontent.com/CankayaUniversity/ceng-407-408-2025-2026-Multi-Label-Chest-X-Ray-Disease-Classification-and-Explainability/0bc2df45c5c9e4cabde1960808e031f4eabc1941/documents/literature%20review%20(1).pdf)
 
 - ## [Dataset Description & Preprocessing](https://raw.githubusercontent.com/CankayaUniversity/ceng-407-408-2025-2026-Multi-Label-Chest-X-Ray-Disease-Classification-and-Explainability/0bc2df45c5c9e4cabde1960808e031f4eabc1941/documents/datasetdescription_and_preprocessing%20(1).pdf)
@@ -53,7 +56,7 @@ Assist.Prof. Dr. Abdül Kadir GÖRÜR
 # Wiki Contents
 
 - # [[Methodology CENG408]]
-- # [[[Results and Experiments]]]
+- # [[Results and Experiments]]
 
 - # [[Literature Review]]
 - # [[Dataset Description & Preprocessing]]
