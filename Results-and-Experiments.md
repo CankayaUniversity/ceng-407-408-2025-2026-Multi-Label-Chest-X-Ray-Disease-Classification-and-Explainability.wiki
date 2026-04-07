@@ -163,9 +163,95 @@ The switch to Asymmetric Loss (ASL) successfully solved the gradient imbalance p
 In an effort to better detect subtle pathological features—such as faint lung patterns or small nodules—an image preprocessing pipeline was introduced for Model 3. The hypothesis was that by enhancing the contrast and standardizing the lighting of the X-rays, the hard-to-detect cases would become easier to identify.
 
 This model utilized the same model (DenseNet-121 + CBAM) and optimization strategy (Asymmetric Loss with γ_neg = 4, clip = 0.05) as Model 2. However, the input dataset was completely preprocessed using Scenario 1: CLAHE (Contrast Limited Adaptive Histogram Equalization) combined with Gamma Correction.
+
 Just like the previous models, we checked the results at the end of each training step (epoch) to see how well the model was learning.
 
-##Training and Validation Phase:
+## Training and Validation Phase:
 During training, the validation loss curve for this model was not as good as the first model (the one with raw images). It was a bit unstable. The model reached its best performance at Epoch 15. After this point, the model started to overfit, which means it focused too much on the special details of the cleaned images and stopped learning useful information for new cases.
 
+| Metric     | Value   |
+|------------|--------|
+| Macro F1   | 0.3208 |
 
+
+## Testing Phase and Performance Evaluation
+The optimal weights from Epoch 15 were tested on the preprocessed 10% Test set. The resulting metrics provided crucial evidence regarding how deep learning attention mechanisms interact with artificially altered radiographic images.
+
+
+| Disease               | AUC Score | F1 Score | Accuracy |
+|-----------------------|-----------|----------|----------|
+| Atelectasis           | 0.8308    | 0.4167   | 0.8465   |
+| Cardiomegaly          | 0.8810    | 0.3415   | 0.9639   |
+| Consolidation         | 0.7647    | 0.1550   | 0.9482   |
+| Edema                 | 0.7815    | 0.0889   | 0.9939   |
+| Effusion              | 0.8984    | 0.5027   | 0.8504   |
+| Emphysema             | 0.9347    | 0.5323   | 0.9731   |
+| Fibrosis              | 0.7810    | 0.1935   | 0.9703   |
+| Hernia                | 0.8551    | 0.5000   | 0.9973   |
+| Infiltration          | 0.6885    | 0.3262   | 0.5772   |
+| Mass                  | 0.8835    | 0.4502   | 0.9155   |
+| Nodule                | 0.7864    | 0.3556   | 0.8982   |
+| Pleural_Thickening    | 0.7805    | 0.2248   | 0.9293   |
+| Pneumonia             | 0.6584    | 0.0571   | 0.9902   |
+| Pneumothorax          | 0.9062    | 0.4856   | 0.9415   |
+| **AVERAGE (MACRO)**   | **0.8165**| **0.3307**| **0.9140**|
+
+
+
+
+### In-Depth Analysis and Comparative Findings
+Comparing the results of the preprocessed model (Model 3) against the raw image model (Model 2) leads to a very important conclusion regarding medical image processing:
+1.	**Performance Degradation:** The initial hypothesis was proven incorrect. Applying CLAHE and Gamma Correction actually reduced the overall Macro F1 score from 0.3458 (Model 2) to 0.3307 (Model 3). While this is still much better than the first BCE model, it represents a step backward from the best strategy.
+2.	**Sensitivity of the CBAM Architecture:** The performance drop is primarily attributed to how the Convolutional Block Attention Module (CBAM) processes images. CLAHE fundamentally alters pixel intensity distributions, often introducing artificial noise and harsh boundaries, known as halo artifacts, in areas of soft tissue. The spatial attention mechanisms of the CBAM layers likely locked onto these artificial artifacts rather than the genuine underlying pathological structures. This led to a loss of diagnostic precision in specific classes. For example, the F1 score for Consolidation dropped from 0.1973 to 0.1550, and Effusion dropped from 0.5448 to 0.5027.
+
+
+3.	**Clinical Alignment:** This mathematical finding matches the feedback from real doctors (radiologists). Doctors rely on natural, subtle changes in X-rays to tell the difference between overlapping tissues. Strong image enhancements can destroy these details. By proving that the model performs worse on altered images, we confirm that keeping the original (raw) image quality is better.
+
+
+
+###Conclusion for Model 3: 
+The results show that aggressive image preprocessing (CLAHE + Gamma) is not suitable for this specific DenseNet-CBAM architecture. The model extracts more reliable features from raw images. Consequently, the final version of the model will stop using artificial enhancements and return to Raw 512x512 images. We will now focus entirely on the last problem found in Model 2: the static decision threshold.
+
+
+
+
+
+
+## Model 4: Asymmetric Loss with Dynamic Class-Specific Thresholds (The Final Model)
+Based on evidence from previous phases, the final model architecture was solidified. We reverted to Raw Standardized 512x512 Images because Model 3 showed that artificial enhancements degrade the CBAM mechanism. While Model 2 proved that Asymmetric Loss (ASL) solves gradient imbalance, the rigid 0.5 decision boundary remained a bottleneck, suppressing the diagnosis of ambiguous conditions.
+To maximize diagnostic potential, we introduced Dynamic Class-Specific Threshold Optimization. This iteration used a specialized learning rate of 5e-5 and an Adam optimizer. Although 30 epochs were planned, training was stopped at Epoch 15 due to instability in the loss curves and clear signals of overfitting. To ensure the best generalization, the model weights and optimal thresholds from this peak point were saved together in the final checkpoint.
+
+### How the Dynamic Thresholds are Calculated: 
+
+Instead of using a fixed 0.5 cutoff, the system learns unique thresholds for each pathology. After validation, the algorithm extracts raw probability scores and systematically tests values from 0.10 to 0.85 with steps of 0.05. It then selects the exact threshold that maximizes the F1 Score for each specific disease. Consequently, easily confused diseases receive stricter thresholds, while faint, hard-to-detect conditions receive more sensitive ones. This automated process ensures reliable clinical support across all 14 pathologies
+
+
+
+
+### Training and Validation Phase
+The model was trained for 30 epochs using the ASL framework, and the training logs show a perfect example of deep learning optimization. The model reached its absolute peak performance at Epoch 10, achieving the highest validation score recorded in the entire project. After this point, the validation loss began to rise while the F1 score stopped improving and eventually declined, dropping to 0.3372 by Epoch 15. This indicated the start of overfitting, where the model begins to memorize the data rather than learning general patterns. Consequently, the weights from Epoch 10 were permanently saved as the best version of the model.
+
+| Metric     | Value   |
+|------------|--------|
+| Macro F1   | 0.3504 |
+
+### Testing Phase and Performance Evaluation
+The weights from Epoch 10 (best model), along with the dynamic thresholds, were applied to the unseen Test set. The resulting table below showcases the optimized performance of the system.
+
+| Disease               | Threshold | AUC Score | F1 Score | Accuracy |
+|-----------------------|-----------|-----------|----------|----------|
+| Atelectasis           | 0.5000    | 0.8356    | 0.4204   | 0.8669   |
+| Cardiomegaly          | 0.4500    | 0.9137    | 0.3627   | 0.9645   |
+| Consolidation         | 0.5000    | 0.7703    | 0.1739   | 0.9577   |
+| Edema                 | 0.5500    | 0.7787    | 0.1818   | 0.9947   |
+| Effusion              | 0.5500    | 0.8980    | 0.5769   | 0.9024   |
+| Emphysema             | 0.6500    | 0.9391    | 0.5404   | 0.9780   |
+| Fibrosis              | 0.5000    | 0.8027    | 0.2115   | 0.9490   |
+| Hernia                | 0.7500    | 0.8653    | 0.5789   | 0.9976   |
+| Infiltration          | 0.5000    | 0.6870    | 0.3215   | 0.5781   |
+| Mass                  | 0.6500    | 0.8855    | 0.4551   | 0.9306   |
+| Nodule                | 0.5500    | 0.8038    | 0.3739   | 0.9045   |
+| Pleural_Thickening    | 0.5500    | 0.8015    | 0.2517   | 0.9364   |
+| Pneumonia             | 0.3500    | 0.7196    | 0.0653   | 0.9320   |
+| Pneumothorax          | 0.5500    | 0.9158    | 0.5151   | 0.9452   |
+| **AVERAGE (MACRO)**   | -         | **0.8298**| **0.3592**| **0.9170**|
