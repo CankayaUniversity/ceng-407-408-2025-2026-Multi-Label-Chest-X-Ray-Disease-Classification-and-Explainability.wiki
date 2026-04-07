@@ -138,4 +138,34 @@ Comparing Model 2 against the BCE Baseline shows that changing the architecture 
 `
 preds = (torch.sigmoid(outputs) > 0.5).float() 
 `
+
 Because diseases like Pneumonia are very hard to see on a 2D X-ray, their probability scores often stay below 0.5. As a result, the fixed threshold labels them as negative and that causes a wrong evaluation.
+
+
+
+
+
+
+
+
+Conclusion for Model 2 (B2 Level)
+The switch to Asymmetric Loss (ASL) successfully solved the gradient imbalance problem. This improved the Macro F1 score to 0.3458 and proved to be effective for rare diseases. However, the analysis shows that using a fixed 0.5 threshold prevents the model from reaching its full diagnostic potential. This result clearly points to the next step in the model's development: implementing an adaptive, class-specific threshold strategy to optimize the results for each disease.
+
+
+
+
+
+
+
+
+
+## Model 3: ASL with Image Preprocessing (CLAHE + Gamma Correction):
+In an effort to better detect subtle pathological features—such as faint lung patterns or small nodules—an image preprocessing pipeline was introduced for Model 3. The hypothesis was that by enhancing the contrast and standardizing the lighting of the X-rays, the hard-to-detect cases would become easier to identify.
+
+This model utilized the same model (DenseNet-121 + CBAM) and optimization strategy (Asymmetric Loss with γ_neg = 4, clip = 0.05) as Model 2. However, the input dataset was completely preprocessed using Scenario 1: CLAHE (Contrast Limited Adaptive Histogram Equalization) combined with Gamma Correction.
+Just like the previous models, we checked the results at the end of each training step (epoch) to see how well the model was learning.
+
+##Training and Validation Phase:
+During training, the validation loss curve for this model was not as good as the first model (the one with raw images). It was a bit unstable. The model reached its best performance at Epoch 15. After this point, the model started to overfit, which means it focused too much on the special details of the cleaned images and stopped learning useful information for new cases.
+
+
