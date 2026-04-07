@@ -80,3 +80,12 @@ A deeper analysis of the results reveals three basic limitations of the baseline
 Conclusion for Model 1: The results prove that a fixed threshold and classical BCE loss are not suitable for medical diagnosis on imbalanced data. To overcome this bottleneck and improve diagnostic reliability, a strategic shift toward an Asymmetric Loss (ASL) architecture is required to force the network to focus on hard-to-detect, rare pathologies.
 
 
+## Model 2: Asymmetric Loss (ASL) Implementation:
+Following the evidence that the baseline BCEWithLogitsLoss was limited by the "Accuracy Paradox" and class imbalance, the architecture was upgraded to use Asymmetric Loss (ASL). The main goal of this model was to stop the large number of easy-negative (healthy) samples from dominating the training. This forces the network to focus on rare and hard-to-detect diseases instead.
+The model retained the core DenseNet-121 + CBAM backbone and 512x512 input resolution, but the loss function was replaced with a custom ASL module configured with the following configurations:
+
+- **Focusing Parameters:** γ_neg = 4 and γ_pos = 0. This setup heavily penalizes the network for missing real diseases while reducing the influence of easy negative samples.  
+- **Asymmetric Clipping:** clip = 0.05. This feature removes the "background noise" from obvious healthy tissues. If the model is already very confident that a sample is healthy (p < 0.05), the negative loss is automatically set to zero.  
+- **Decision Mechanism:** The threshold remained at 0.5 to compare with Model 1.  
+
+Just like the baseline model, this version was trained with continuous monitoring of Training/Validation metrics to find the best possible checkpoint.
