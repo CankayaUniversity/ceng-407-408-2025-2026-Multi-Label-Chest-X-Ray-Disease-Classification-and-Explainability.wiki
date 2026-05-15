@@ -152,7 +152,7 @@ Figure 7: Pending Doctor Approval Dashboard </p>
 The second half of the access workflow is handled through the hospital panel. In Figure 6, the hospital administrator authenticates using the hospital identity and password stored in the backend database. Once access is granted, the hospital is redirected to a management dashboard where pending doctor requests are listed, as shown in Figure 7. This dashboard allows administrators to review applications and apply approval or rejection decisions directly from the mobile interface. The approval logic is tightly coupled with the backend verification process: once a physician is approved, the user record is updated so that the account becomes valid for future doctor login attempts. Through this interface, the frontend not only displays institutional records but also operationalizes the verification mechanism that governs access to the entire diagnostic platform.## 4.4. End-to-End Clinical Workflow and Patient Management <table>
   <tr>
     <td align="center">
-<img w<img width="388" height="757" alt="image" src="https://github.com/user-attachments/assets/e00340c2-bbbc-47dd-98d7-a11fdafca290" />gn="center">
+<img w<img width="388" height="757" alt="image" src="https://github.com/user-attachments/assets/e00340c2-bbbc-47dd-98d7-a11fdafca290" /><p align="center">
 Figure 8: Main Dashboard and Image Upload Interface </p>
     </td>
     <td align="center">
@@ -165,3 +165,11 @@ Figure 9: Patient Selection and Registration Management </p>
 </table>
 
 The transition from a standalone deep learning model to a functional clinical tool was achieved through a structured mobile interface designed for real-world hospital environments. The system initiates with a secure patient selection and registration module, ensuring that every radiological analysis is tethered to a unique Protocol ID. As shown in the initial interface, physicians can either select from an existing patient database or register new entries with specific demographic details, providing a foundation for longitudinal medical tracking and data integrity. 
+
+### 4.5.	Real-Time Neural Processing and Feedback Mechanisms
+
+<img width="325" height="704" alt="image" src="https://github.com/user-attachments/assets/a969dba1-d7eb-42b0-8344-5fde9a5b1202" />
+<p align="center">
+Figure 10: Real-time Analysis Progress Tracking </p>
+
+Upon image selection, the application executes an asynchronous request to the backend server, where the deep learning architecture processes the X-ray through its evolutionary layers. The user interface provides real-time status updates, such as the "Analyzing..." state, which mitigates user uncertainty during the high-computational phase of multi-label classification. This stage represents the practical application of the training phase, where the model utilizes Dynamic Class-Specific Thresholds to convert raw probability scores into definitive clinical indicators.
