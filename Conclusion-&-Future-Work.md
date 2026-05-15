@@ -168,7 +168,7 @@ The transition from a standalone deep learning model to a functional clinical to
 
 ### 4.5.	Real-Time Neural Processing and Feedback Mechanisms
 
-<img width="325" height="704" alt="image" align="center" src="https://github.com/user-attachments/assets/a969dba1-d7eb-42b0-8344-5fde9a5b1202" />
+<img width="325" height="704" alt="image" align="middle" src="https://github.com/user-attachments/assets/a969dba1-d7eb-42b0-8344-5fde9a5b1202" />
 <p align="center">
 Figure 10: Real-time Analysis Progress Tracking </p>
 
