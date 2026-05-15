@@ -40,3 +40,17 @@ When the model predicts a specific thoracic disease, the system runs a backward 
 
 To connect the raw heatmaps with the user interface, the backend application runs an endpoint that processes pixel data into clear shapes. When a disease probability passes its diagnostic threshold, the system converts the blurry attribution map into a sharp binary mask.
 This mask is then scaled to a standard resolution using bilinear interpolation. Next, a marching squares algorithm traces the outer edges of the area, creating continuous coordinates that form completely hollow outlines. Because these coordinates map out only the thin perimeter instead of a filled, solid shape, the final user interface can draw the borders without hiding the underlying lung tissue and bones. Finally, these hollow contour lines are turned into JSON lists and sent to the client application, allowing the interface to show clean borders.
+
+
+<table>
+  <tr>
+    <td align="center">
+      <img width="436" height="418" alt="image" src="https://github.com/user-attachments/assets/a5de3991-5831-4a3c-aeda-8ca05eabb11a" />
+    </td>
+    <td align="center">
+      <img width="388" height="388"
+           <img width="409" height="417" alt="image" src="https://github.com/user-attachments/assets/efdbe915-3b57-423e-82d5-b5a712d96202" />
+    </td>
+  </tr>
+</table>
+
