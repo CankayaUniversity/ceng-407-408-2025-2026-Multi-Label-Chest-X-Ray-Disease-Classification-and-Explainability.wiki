@@ -129,3 +129,24 @@ Figure 5: Pending Approval Confirmation Screen </p>
   </tr>
 </table>
 
+To support controlled onboarding, the application includes a dedicated doctor registration module. As illustrated in Figure 4, a new physician is required to provide personal credentials together with the hospital to which they belong. This design decision is especially important because the system does not treat doctors as independent users; instead, each account is institutionally linked to a hospital profile. After the registration request is submitted, the frontend immediately informs the user that the account has been created but is not yet active. As shown in Figure 5, the physician is explicitly notified that hospital or administrator approval is required before login is allowed. This intermediate confirmation screen is a critical part of the clinical workflow because it establishes a controlled approval mechanism rather than allowing unrestricted direct access.
+
+### 4.3.	Doctor Registration and Pending Approval Mechanism
+<table>
+  <tr>
+    <td align="center">
+<img width="353" height="731" alt="image" src="https://github.com/user-attachments/assets/2eeb114a-675b-4ab1-a88d-a76d1f80841a" />
+<p align="center">
+Figure 6: Hospital Login Interface </p>
+    </td>
+    <td align="center">
+      <img width="388" height="728"
+<img width="353" height="731" alt="image" src="https://github.com/user-attachments/assets/4aa66451-935a-4346-a68c-a9716994ba3a" />
+<p align="center">
+Figure 7: Pending Doctor Approval Dashboard </p>
+    </td>    
+</td>
+  </tr>
+</table>
+
+The second half of the access workflow is handled through the hospital panel. In Figure 6, the hospital administrator authenticates using the hospital identity and password stored in the backend database. Once access is granted, the hospital is redirected to a management dashboard where pending doctor requests are listed, as shown in Figure 7. This dashboard allows administrators to review applications and apply approval or rejection decisions directly from the mobile interface. The approval logic is tightly coupled with the backend verification process: once a physician is approved, the user record is updated so that the account becomes valid for future doctor login attempts. Through this interface, the frontend not only displays institutional records but also operationalizes the verification mechanism that governs access to the entire diagnostic platform.
