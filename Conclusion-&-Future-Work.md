@@ -98,7 +98,7 @@ Finally, we will update the data preparation. We already use augmentations like 
 Figure 2: Initial Role Selection Screen</p>
     </td>
     <td align="center">
-      <img width="388" height="388"
+      <img width="388" height="728"
 <img width="353" height="731" alt="image" src="https://github.com/user-attachments/assets/a74b3c51-b6b1-479e-b99f-bbdbaf6f95b2" /><p align="center">
 Figure 3: Doctor Login Interface
     </td>    
