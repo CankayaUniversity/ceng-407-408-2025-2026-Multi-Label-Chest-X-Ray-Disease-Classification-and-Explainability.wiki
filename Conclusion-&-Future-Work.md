@@ -116,11 +116,13 @@ The frontend workflow begins with a role-based entry screen that clearly separat
   <tr>
     <td align="center">
 <img width="353" height="730" alt="image" src="https://github.com/user-attachments/assets/3764412d-9602-410d-a1d9-fee025bb56f6" />
+<p align="center">
 Figure 4: Doctor Registration Screen </p>
     </td>
     <td align="center">
       <img width="388" height="728"
 <img width="353" height="730" alt="image" src="https://github.com/user-attachments/assets/c7933bc5-9ebc-4461-9b42-ecc2acf585f8" />
+<p align="center">
 Figure 5: Pending Approval Confirmation Screen </p>
     </td>    
 </td>
