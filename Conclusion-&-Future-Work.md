@@ -89,5 +89,24 @@ We also plan to test different loss functions. While Asymmetric Loss (ASL) manag
 Finally, we will update the data preparation. We already use augmentations like 7-degree rotations and horizontal flips to prevent overfitting. In future iterations, we will move the image processing methods used in this project, such as CLAHE and Gamma correction, from static preprocessing to dynamic augmentation during training. This approach will help the model handle different image qualities and noise without losing important medical signs. This change aims to make the model more stable across different hospital hardware and real-world settings. 
 
 
+## 4.	Frontend
+### 4.1.	Role Selection
+<table>
+  <tr>
+    <td align="center">
+      <img width="436" height="418" alt="image" src="https://github.com/user-attachments/assets/a5de3991-5831-4a3c-aeda-8ca05eabb11a" />
+<p align="center">
+Figure 2: Initial Role Selection Screen</p>
+    </td>
+    <td align="center">
+      <img width="388" height="388"
+           <img width="409" height="417" alt="image" src="https://github.com/user-attachments/assets/efdbe915-3b57-423e-82d5-b5a712d96202" />
+<p align="center">
+Figure 3: Doctor Login Interface
+    </td>    
+</td>
+  </tr>
+</table>
+
 
 
