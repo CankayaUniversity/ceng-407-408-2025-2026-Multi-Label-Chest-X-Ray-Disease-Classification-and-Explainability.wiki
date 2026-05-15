@@ -94,14 +94,12 @@ Finally, we will update the data preparation. We already use augmentations like 
 <table>
   <tr>
     <td align="center">
-      <img width="436" height="418" alt="image" src="https://github.com/user-attachments/assets/a5de3991-5831-4a3c-aeda-8ca05eabb11a" />
-<p align="center">
+<img width="353" height="728" alt="image" src="https://github.com/user-attachments/assets/5292cb0e-1d89-47b4-91ae-311f170e8e98" /><p align="center">
 Figure 2: Initial Role Selection Screen</p>
     </td>
     <td align="center">
       <img width="388" height="388"
-           <img width="409" height="417" alt="image" src="https://github.com/user-attachments/assets/efdbe915-3b57-423e-82d5-b5a712d96202" />
-<p align="center">
+<img width="353" height="731" alt="image" src="https://github.com/user-attachments/assets/a74b3c51-b6b1-479e-b99f-bbdbaf6f95b2" /><p align="center">
 Figure 3: Doctor Login Interface
     </td>    
 </td>
