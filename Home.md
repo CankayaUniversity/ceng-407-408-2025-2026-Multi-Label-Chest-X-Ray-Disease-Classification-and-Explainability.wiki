@@ -28,7 +28,7 @@ Assist.Prof. Dr. Abdül Kadir GÖRÜR
 
 - ## [Poster](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Multi-Label-Chest-X-Ray-Disease-Classification-and-Explainability/blob/main/documents/poster.pdf)
 
-- ## [Conclusion & Future Work](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Multi-Label-Chest-X-Ray-Disease-Classification-and-Explainability/blob/main/Conclusion-&-Future-Work.pdf)
+- ## [Conclusion & Future Work](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Multi-Label-Chest-X-Ray-Disease-Classification-and-Explainability/blob/main/documents/Conclusion%20%26%20Future%20Work.pdf)
 
 
 - ## [Methodology CENG408](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Multi-Label-Chest-X-Ray-Disease-Classification-and-Explainability/blob/main/documents/Methodology%20408.pdf)
@@ -51,6 +51,8 @@ Assist.Prof. Dr. Abdül Kadir GÖRÜR
 
 - ## [Poster](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Multi-Label-Chest-X-Ray-Disease-Classification-and-Explainability/raw/main/documents/poster.pdf)
 
+- ## [Conclusion & Future Work](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Multi-Label-Chest-X-Ray-Disease-Classification-and-Explainability/raw/main/documents/Conclusion%20%26%20Future%20Work.pdf)
+
 - ## [Methodology CENG408](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Multi-Label-Chest-X-Ray-Disease-Classification-and-Explainability/raw/main/documents/Methodology%20408.pdf)
 
 - ## [Results and Experiments](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Multi-Label-Chest-X-Ray-Disease-Classification-and-Explainability/raw/main/documents/Results%20and%20Experiments.pdf)
@@ -69,7 +71,7 @@ Assist.Prof. Dr. Abdül Kadir GÖRÜR
 
 - # [[Methodology CENG408]]
 - # [[Results and Experiments]]
-
+- # [[Conclusion & Future Work]]
 - # [[Literature Review]]
 - # [[Dataset Description & Preprocessing]]
 - # [[Methodology CENG407]]
