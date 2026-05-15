@@ -149,7 +149,8 @@ Figure 7: Pending Doctor Approval Dashboard </p>
   </tr>
 </table>
 
-The second half of the access workflow is handled through the hospital panel. In Figure 6, the hospital administrator authenticates using the hospital identity and password stored in the backend database. Once access is granted, the hospital is redirected to a management dashboard where pending doctor requests are listed, as shown in Figure 7. This dashboard allows administrators to review applications and apply approval or rejection decisions directly from the mobile interface. The approval logic is tightly coupled with the backend verification process: once a physician is approved, the user record is updated so that the account becomes valid for future doctor login attempts. Through this interface, the frontend not only displays institutional records but also operationalizes the verification mechanism that governs access to the entire diagnostic platform.## 4.4. End-to-End Clinical Workflow and Patient Management <table>
+The second half of the access workflow is handled through the hospital panel. In Figure 6, the hospital administrator authenticates using the hospital identity and password stored in the backend database. Once access is granted, the hospital is redirected to a management dashboard where pending doctor requests are listed, as shown in Figure 7. This dashboard allows administrators to review applications and apply approval or rejection decisions directly from the mobile interface. The approval logic is tightly coupled with the backend verification process: once a physician is approved, the user record is updated so that the account becomes valid for future doctor login attempts. Through this interface, the frontend not only displays institutional records but also operationalizes the verification mechanism that governs access to the entire diagnostic platform.## 4.4. End-to-End Clinical Workflow and Patient Management 
+<table>
   <tr>
     <td align="center">
 <img w<img width="388" height="757" alt="image" src="https://github.com/user-attachments/assets/e00340c2-bbbc-47dd-98d7-a11fdafca290" /><p align="center">
@@ -184,3 +185,26 @@ Upon image selection, the application executes an asynchronous request to the ba
 Figure 11: Explainable AI Visualization with Disease Contours </p>
 
 A core achievement of this project is the implementation of Explainable AI (XAI) to bridge the gap between "black-box" neural networks and clinical trust. Beyond providing a list of potential pathologies, the system visualizes its findings by overlaying precise anatomical contours on the X-ray image. For instance, a high-probability detection like Effusion is not only reported as a percentage but is also localized using colored polygons, allowing the radiologist to immediately verify the model’s focus area against anatomical landmarks.
+
+### 4.7. Seamless Diagnostic Reporting and Patient Record Management
+
+<table>
+  <tr>
+    <td align="center">
+<img width="352" height="758" alt="image" src="https://github.com/user-attachments/assets/20cd823a-c1d6-4a60-8219-783643dae140" />
+<p align="center">
+Figure 12: Physician Reporting Interface and Clinical Note Entry</p>
+
+    </td>
+    <td align="center">
+      <img width="388" height="757"
+<img width="351" height="745" alt="image" src="https://github.com/user-attachments/assets/c850a64e-94ab-4760-bf2a-909a923cacd7" />
+<p align="center">
+Figure 13: Patient Archive View for Finalized Medical Reports</p>
+
+    </td>    
+</td>
+  </tr>
+</table>
+
+The interface is designed to transform complex data into a streamlined reporting workflow, allowing the physician to finalize a diagnosis with minimal effort. As shown in the side-by-side comparison, once the analysis is complete, the doctor can easily review the results, add clinical notes, and generate a formalized report directly within the application. These reports are then instantly synchronized with the patient’s dedicated profile. This integration ensures that the physician can access all historical diagnoses and previous X-ray reports through a simplified patient panel, facilitating a quick and organized review of the patient's medical journey without navigating through complex menus.
