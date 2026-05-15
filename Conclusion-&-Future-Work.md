@@ -194,14 +194,12 @@ A core achievement of this project is the implementation of Explainable AI (XAI)
 <img width="352" height="758" alt="image" src="https://github.com/user-attachments/assets/20cd823a-c1d6-4a60-8219-783643dae140" />
 <p align="center">
 Figure 12: Physician Reporting Interface and Clinical Note Entry</p>
-
     </td>
     <td align="center">
       <img width="388" height="757"
 <img width="351" height="745" alt="image" src="https://github.com/user-attachments/assets/c850a64e-94ab-4760-bf2a-909a923cacd7" />
 <p align="center">
 Figure 13: Patient Archive View for Finalized Medical Reports</p>
-
     </td>    
 </td>
   </tr>
