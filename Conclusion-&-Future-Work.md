@@ -149,4 +149,19 @@ Figure 7: Pending Doctor Approval Dashboard </p>
   </tr>
 </table>
 
-The second half of the access workflow is handled through the hospital panel. In Figure 6, the hospital administrator authenticates using the hospital identity and password stored in the backend database. Once access is granted, the hospital is redirected to a management dashboard where pending doctor requests are listed, as shown in Figure 7. This dashboard allows administrators to review applications and apply approval or rejection decisions directly from the mobile interface. The approval logic is tightly coupled with the backend verification process: once a physician is approved, the user record is updated so that the account becomes valid for future doctor login attempts. Through this interface, the frontend not only displays institutional records but also operationalizes the verification mechanism that governs access to the entire diagnostic platform.
+The second half of the access workflow is handled through the hospital panel. In Figure 6, the hospital administrator authenticates using the hospital identity and password stored in the backend database. Once access is granted, the hospital is redirected to a management dashboard where pending doctor requests are listed, as shown in Figure 7. This dashboard allows administrators to review applications and apply approval or rejection decisions directly from the mobile interface. The approval logic is tightly coupled with the backend verification process: once a physician is approved, the user record is updated so that the account becomes valid for future doctor login attempts. Through this interface, the frontend not only displays institutional records but also operationalizes the verification mechanism that governs access to the entire diagnostic platform.## 4.4. End-to-End Clinical Workflow and Patient Management <table>
+  <tr>
+    <td align="center">
+<img w<img width="388" height="757" alt="image" src="https://github.com/user-attachments/assets/e00340c2-bbbc-47dd-98d7-a11fdafca290" />gn="center">
+Figure 8: Main Dashboard and Image Upload Interface </p>
+    </td>
+    <td align="center">
+      <img width="388" height="757"
+<img width="349" height="755" alt="image" src="https://github.com/user-attachments/assets/5920e88c-1b12-4035-8086-58d9ea7f2abb" /><p align="center">
+Figure 9: Patient Selection and Registration Management </p>
+    </td>    
+</td>
+  </tr>
+</table>
+
+The transition from a standalone deep learning model to a functional clinical tool was achieved through a structured mobile interface designed for real-world hospital environments. The system initiates with a secure patient selection and registration module, ensuring that every radiological analysis is tethered to a unique Protocol ID. As shown in the initial interface, physicians can either select from an existing patient database or register new entries with specific demographic details, providing a foundation for longitudinal medical tracking and data integrity. 
