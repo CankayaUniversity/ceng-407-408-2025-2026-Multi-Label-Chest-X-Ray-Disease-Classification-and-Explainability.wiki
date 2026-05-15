@@ -107,4 +107,23 @@ Figure 3: Doctor Login Interface
 </table>
 
 
+The frontend workflow begins with a role-based entry screen that clearly separates Doctor Access from Hospital Access. This initial decision point is essential for preserving the institutional logic of the system, because doctors and hospital administrators are responsible for different operations. As shown in Figure 2, the mobile interface introduces the application and directs users to the correct authentication path. Figure 3 presents the doctor login screen, where previously approved physicians can securely enter the system using their e-mail address and password. This separation of roles at the interface level improves usability, reduces ambiguity, and ensures that each user is guided toward the correct workflow from the very first interaction.
+
+
+
+### 4.2.	Doctor Registration and Pending Approval Mechanism
+<table>
+  <tr>
+    <td align="center">
+<img width="353" height="730" alt="image" src="https://github.com/user-attachments/assets/3764412d-9602-410d-a1d9-fee025bb56f6" />
+Figure 4: Doctor Registration Screen </p>
+    </td>
+    <td align="center">
+      <img width="388" height="728"
+<img width="353" height="730" alt="image" src="https://github.com/user-attachments/assets/c7933bc5-9ebc-4461-9b42-ecc2acf585f8" />
+Figure 5: Pending Approval Confirmation Screen </p>
+    </td>    
+</td>
+  </tr>
+</table>
 
