@@ -167,9 +167,20 @@ Figure 9: Patient Selection and Registration Management </p>
 The transition from a standalone deep learning model to a functional clinical tool was achieved through a structured mobile interface designed for real-world hospital environments. The system initiates with a secure patient selection and registration module, ensuring that every radiological analysis is tethered to a unique Protocol ID. As shown in the initial interface, physicians can either select from an existing patient database or register new entries with specific demographic details, providing a foundation for longitudinal medical tracking and data integrity. 
 
 ### 4.5.	Real-Time Neural Processing and Feedback Mechanisms
-
+<p align="center">
 <img width="325" height="704" alt="image" align="middle" src="https://github.com/user-attachments/assets/a969dba1-d7eb-42b0-8344-5fde9a5b1202" />
+</p>
 <p align="center">
 Figure 10: Real-time Analysis Progress Tracking </p>
 
 Upon image selection, the application executes an asynchronous request to the backend server, where the deep learning architecture processes the X-ray through its evolutionary layers. The user interface provides real-time status updates, such as the "Analyzing..." state, which mitigates user uncertainty during the high-computational phase of multi-label classification. This stage represents the practical application of the training phase, where the model utilizes Dynamic Class-Specific Thresholds to convert raw probability scores into definitive clinical indicators.
+
+### 4.6.	Explainable AI (XAI) and Diagnostic Visualization
+
+<p align="center">
+<img width="321" height="648" alt="image" src="https://github.com/user-attachments/assets/3afb061e-b9da-4339-b37c-8568e3d37670" />
+</p>
+<p align="center">
+Figure 11: Explainable AI Visualization with Disease Contours </p>
+
+A core achievement of this project is the implementation of Explainable AI (XAI) to bridge the gap between "black-box" neural networks and clinical trust. Beyond providing a list of potential pathologies, the system visualizes its findings by overlaying precise anatomical contours on the X-ray image. For instance, a high-probability detection like Effusion is not only reported as a percentage but is also localized using colored polygons, allowing the radiologist to immediately verify the model’s focus area against anatomical landmarks.
