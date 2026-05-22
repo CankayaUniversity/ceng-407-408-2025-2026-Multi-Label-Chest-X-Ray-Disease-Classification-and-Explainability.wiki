@@ -77,7 +77,7 @@ Assist.Prof. Dr. Abdül Kadir GÖRÜR
 
 
 # Wiki Contents
-
+- [[Project Report CENG408]]
 - # [[Methodology CENG408]]
 - # [[Results and Experiments]]
 - # [[Conclusion & Future Work]]
