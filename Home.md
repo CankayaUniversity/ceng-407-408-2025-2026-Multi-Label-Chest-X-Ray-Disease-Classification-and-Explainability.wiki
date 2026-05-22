@@ -20,7 +20,7 @@ Assist.Prof. Dr. Abdül Kadir GÖRÜR
 ---
 ## Demo Video Link
 
-**[Demo Video Link](https://youtu.be/DM4gWEsThFI)
+** [Demo Video Link](https://youtu.be/DM4gWEsThFI)
 
 ## CENG 408 Project Report Download Link
 
