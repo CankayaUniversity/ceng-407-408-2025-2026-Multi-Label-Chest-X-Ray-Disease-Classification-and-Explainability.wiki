@@ -22,6 +22,10 @@ Assist.Prof. Dr. Abdül Kadir GÖRÜR
 
 ### **[Demo Video Link](https://youtu.be/DM4gWEsThFI)**
 
+## CENG 408 Project Presentation Download Link
+
+### **[CENG 408 Project Presentation](https://raw.githubusercontent.com/CankayaUniversity/ceng-407-408-2025-2026-Multi-Label-Chest-X-Ray-Disease-Classification-and-Explainability/main/documents/Project%20Presentation.pptx)**
+
 ## CENG 408 Project Report Download Link
 
 ### **[CENG 408 Project Report](https://raw.githubusercontent.com/CankayaUniversity/ceng-407-408-2025-2026-Multi-Label-Chest-X-Ray-Disease-Classification-and-Explainability/main/documents/408%20project%20report.pdf)**
